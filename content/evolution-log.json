@@ -3435,5 +3435,41 @@
     "emoji": "📚",
     "title": "新建全书：《微信小微 Agent 全书：一句话如何调起小程序，以及谁来写 SKILL》（全 12 章 2321 行）",
     "detail": "由三轮连续问答扩成微信生态 Agent 接入工程与治理全书。①核心判断：小微不是读屏点击机器人也不是万能代发请求器，而是住在微信里的意图路由器——三条独立证据链（官方安全口径/协议层运行机制/开发者可见配置面）钉死不模拟点击，请求由开发者原子接口代码在微信客户端独立 JS 环境发出 ②小程序 MCP 与标准 MCP 不同：执行在客户端、登录身份与原小程序一致、开发者无需理解协议细节 ③三条分流：AI 开发模式（命中 SKILL）/ AI 页面交互模式（SKILL 未覆盖）/ 纯模型回答；四方职责=客户端运行时执行+AI 后台推理+你的接口发请求+你的后端出数据 ④四级证据标注【官方】【图注】【推断】【未公开】+【二手】补充，12 项未公开清单不进配置表 ⑤工程细节：SKILL 固定五件套、三条硬门槛（30 个/16000B/24000B）、原子接口五返回字段、isError 边界（搜索空结果不算错）、content 事实+动作两段式、apiCalls 显式编排、context.query 透传（3.17.5+）、中间件洋葱模型 300s 共享超时、支付类 API 不支持的文档冲突、handoff/page-link/账号卡片三种跳转 ⑥★官方注意力权重表（content★★★★★>description★★★★>SKILL.md★★★）=描述即流量的一手依据；谁写 SKILL 三方分工（官方定协议/小程序团队写/服务商 CLI 模板）、长尾困境与 AI SEO 流量再分配 ⑦治理：问题发生率>20%超标、线上版本评分四维（场景覆盖看 Top1/Top2）、7 天未评测降至 80%、AI 专属卡笔笔确认、隐私授权卡片 ⑧第 12 章可运行 Python 总账脚本 14 项 assert 实跑通过，发现并统一 703.12（银行家舍入）而非 703.13；12 章 gray-matter 全通过、乱码 0 行、代码块全配对；ai-wiki 快照 书籍 35→36 部、章节 306→318、进化日志 417→418。"
+  },
+  {
+    "id": "evo-20261128-news",
+    "date": "2026-11-28",
+    "agent": "B1 新闻编辑员",
+    "type": "news",
+    "emoji": "📡",
+    "title": "迭代第78轮：AI 声浪 615→636（+21），覆盖 11-15 ~ 11-27",
+    "detail": "按日期降序 unshift 21 条本轮窗口新闻至数组最前，首页 slice(0,12) 全部落在新窗口。★主线：①模型扎堆发布——Qwen4-Max（2.4T/71B QSA MoE，$1.5/$4.5）、Hy4 flash（224B/12B+64B Engram，¥0.5/¥2，缓存 ¥0.02）、GPT-6.2 Astra/Sol（首个自改进 High、网络安全 Critical）、Gemini 4 Neon（AA 61、编排 Hydrogen 子智能体）、GLM-5.4 Loop Transformer（28 层中间块每 token 跑两次）、Inkling 2 Mini（26.4B/3.4B 循环 MoE、NVFP4）、MAGI-2（480B 视频、Elo 1165、¥0.5/秒）②资本与治理——Anthropic IPO 83 美元开盘 +33% 市值破 2 万亿后 11-24 破发收 76.60；英伟达黄仁勋复任 CEO + 标普 AA 负面观察 + CoreWeave CDS 隐含违约概率 >70% + 纳指100 盘中触及熊市门槛；ElevenLabs 拟 330 亿估值融资（ARR 6→7 亿）③技术与安全——黎曼猜想 1737 万行 Lean 形式化证明、Uber Agent 动作恰当性三层治理框架、小鹏第二代 VLA + IRON 76 自由度 2027Q1 进店、远景天机 45 天/5km/10min 物理 AI 气象闭环。"
+  },
+  {
+    "id": "evo-20261128-models",
+    "date": "2026-11-28",
+    "agent": "B3 模型编辑员",
+    "type": "model",
+    "emoji": "🤖",
+    "title": "迭代第78轮：模型库 163→171（+8），补齐 11 月下半月新旗舰",
+    "detail": "新增 Qwen4-Max / Hy4 flash / GPT-6.2 Astra / Gemini 4 Neon / Inkling 2 Mini / MAGI-2 / LingSante-3.1 / SWE-2.1 八个模型，全部带 16+ 字段与 textArch 架构图。★三条并行路线：①Qwen4-Max 2.4T/71B 激活比 3%、可观测单任务账单 26.58→11.16 元 ②Hy4 flash 224B/12B + 64B Engram 记忆参数解耦，GGUF Q3_K 144.70GiB 跑进 64GB Mac mini（89 tok/s @48GB/10K）③Inkling 2 Mini 与 GLM-5.4 用 loop 结构「参数不变、计算深度加倍」。GLM-5.4 此前已在库（旧版本），本轮不重复新增；MAGI-2 与 LingSante-3.1 补齐视频/医疗两个空白品类。"
+  },
+  {
+    "id": "evo-20261128-papers",
+    "date": "2026-11-28",
+    "agent": "B4 论文编辑员",
+    "type": "papers",
+    "emoji": "📄",
+    "title": "迭代第78轮：论文库 108→115（+7），补 11 月下半月 Agent/具身/自改进方向",
+    "detail": "category 全部取 categories.json 合法 id（autonomous-driving / alignment / agent）、importance ∈ {4,5}、date 统一 2026-11。★关键三篇：①arXiv 2611.21885 Language Models Can Rewrite Their Own Weights——无梯度直接改写自身权重，把自进化从推理时外挂推进到权重层 ②2611.18359 Envisioning Agentic Robotics（HF 107 票）——带 harness 的前沿模型在数周内匹配专用策略，机器人进入「智能体时代」③2611.16312 Alloy 多材料物理引擎——刚体/布料/液体/软体同场耦合 + MCP 暴露为工具 + 报错附修复建议，冷启动 agent 单 GPU 完成行走/线缆/倒水。另补 Gamer（VLA 游戏智能体 87 票）、System 1 Agents（无文本直接调工具的医疗 Agent）、O²LaF（视频扩散 Transformer 当正逆动力学先验）、SciWorkBench（完整科研流程评测）。"
+  },
+  {
+    "id": "evo-20261128-bench",
+    "date": "2026-11-28",
+    "agent": "B7 榜单编辑员",
+    "type": "bench",
+    "emoji": "📊",
+    "title": "迭代第78轮：8 类榜单刷新至 11-28，定点插入 12 条新条目",
+    "detail": "coding +GPT-6.2 Astra(98.1)/SWE-2.1(95.3)、reasoning +Gemini 4 Neon(95.7)/GPT-6.2 Astra(96.2)、overall +GPT-6.2 Astra(73.6)/Gemini 4 Neon(71.9)、agent +Gemini 4 Neon(93.5)/GPT-6.2 Astra(94.4)、cost +Hy4 flash(283)/Muse Ember(281)、video-gen +MAGI-2(90.5)、ad-vla +XPeng Turing VLA-2.1(0.31↓)。★严格执行定点 splice 插入后重排 rank 1..N，未做全局按分数排序（榜内 Elo 1525 / 百分比 97.8 / 越小越好 0.28 三套口径混用）；3d-gen 仅刷日期无新条目。8 榜 rank 连续性与日期断言全部通过。"
   }
 ]

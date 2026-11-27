@@ -6528,5 +6528,322 @@
       "B2G"
     ],
     "blogUrl": "https://www.unitree.com/"
+  },
+  {
+    "id": "qwen4-max",
+    "name": "Qwen4-Max",
+    "org": "阿里巴巴",
+    "type": "llm",
+    "params": "2.4T total / 71B active",
+    "context": "1M",
+    "date": "2026-11-16",
+    "attention": "Qwen Sparse Attention (QSA)",
+    "description": "Qwen4 新一代基座旗舰。基于 Qwen 稀疏注意力（QSA）的 MoE 架构，总参 2.4T、每 token 激活 71B（比前代少 25%），原生视觉与百万上下文，主打长程任务稳定交付。",
+    "keyInnovation": "QSA 稀疏注意力 + 2.4T/71B 低激活比 MoE，内部评测 High 推理档 token 消耗降约 35%",
+    "highlights": [
+      "2.4T 总参 / 71B 激活（3% 激活比）",
+      "原生视觉 + 1M 上下文",
+      "单任务费用 26.58→11.16 元（官方 Work360）",
+      "API 与 Token Plan 同步开放"
+    ],
+    "paperUrl": "",
+    "blogUrl": "https://news.qq.com/rain/a/20261117A02QUO00",
+    "factSheet": {
+      "params": "2.4T total / 71B active",
+      "context": "1M",
+      "attention": "QSA",
+      "price": "$1.50 / $4.50 per 1M tokens",
+      "vision": "原生视觉"
+    },
+    "tags": [
+      "Qwen4",
+      "MoE",
+      "稀疏注意力",
+      "百万上下文",
+      "国产大模型"
+    ],
+    "status": "api",
+    "category": "llm",
+    "open": false,
+    "typeLabel": "稀疏注意力旗舰",
+    "typeIcon": "🚀",
+    "textArch": "┌──────────────────────────────┐\n│ Qwen4-Max                    │\n├──────────────────────────────┤\n│ Qwen4-Max: 2.4T MoE + QSA    │\n│ 输入: 文本 / 图像 / 长程任务           │\n│   ↓                          │\n│ QSA 稀疏注意力 → 稀疏 KV 访问         │\n│   ↓                          │\n│ MoE Router → 激活 71B / 2.4T   │\n│   ↓                          │\n│ 原生视觉编码器 + 1M 上下文             │\n│   ↓                          │\n│ 输出: High 推理档 token 消耗 -35%   │\n└──────────────────────────────┘"
+  },
+  {
+    "id": "hy4-flash",
+    "name": "Hy4 flash",
+    "org": "腾讯混元",
+    "type": "moe",
+    "params": "224B total (64B Engram) / 12B active",
+    "context": "1M",
+    "date": "2026-11-16",
+    "attention": "MoE + Engram memory",
+    "description": "混元高性价比快模型。224B 总参含 64B Engram 记忆参数，激活仅 12B，支持多模态与 1M 上下文；输入 0.5 元 / 输出 2 元每百万 token，缓存命中 0.02 元。",
+    "keyInnovation": "64B Engram 记忆参数把知识存储与推理参数解耦，单任务成本约为 Hy4 正式版 1/20",
+    "highlights": [
+      "224B/12B 激活 + 64B Engram",
+      "输入 0.5 元 / 输出 2 元 / 缓存 0.02 元",
+      "GGUF 量化后 Q3_K 仅 144.70GiB、可跑 64GB Mac mini",
+      "48GB 显存 10K 上下文 89 tok/s"
+    ],
+    "paperUrl": "",
+    "blogUrl": "https://news.qq.com/rain/a/20261117A02QUO00",
+    "factSheet": {
+      "params": "224B (64B Engram) / 12B active",
+      "context": "1M",
+      "price": "¥0.5 / ¥2 per 1M tokens",
+      "cache_hit": "¥0.02",
+      "quant": "GGUF Q4_K_M / Q3_K / IQ2-AH"
+    },
+    "tags": [
+      "混元",
+      "Hy4",
+      "Engram",
+      "低价",
+      "端侧部署"
+    ],
+    "status": "open",
+    "category": "moe",
+    "open": true,
+    "typeLabel": "高性价比 MoE",
+    "typeIcon": "⚡",
+    "textArch": "┌──────────────────────────────────┐\n│ Hy4 flash                        │\n├──────────────────────────────────┤\n│ Hy4 flash: 224B / 12B active     │\n│ 输入: 文本 / 图像 / 1M 上下文             │\n│   ↓                              │\n│ Engram 记忆参数 64B (知识解耦)           │\n│   ↓                              │\n│ Router → 激活 12B 推理参数             │\n│   ↓                              │\n│ 输出: API ¥0.5/¥2 或 GGUF 端侧        │\n│   ↓                              │\n│ Q3_K 144.70GiB → 64GB Mac mini   │\n└──────────────────────────────────┘"
+  },
+  {
+    "id": "gpt-6-2-astra",
+    "name": "GPT-6.2 Astra",
+    "org": "OpenAI",
+    "type": "llm",
+    "params": "未公开",
+    "context": "未公开",
+    "date": "2026-11-17",
+    "attention": "未公开",
+    "description": "OpenAI 11-17 发布的旗舰双线之一（另一为成本档 Sol，$2/$10）。首个在「AI 自我改进」维度被评为 High 的模型系列，网络安全维度评为 Critical；强化 3D 空间理解、交互式场景构建、机械建模与物理仿真。",
+    "keyInnovation": "首个自改进评级 High 的 OpenAI 模型，能力标签与 Critical 网络安全风险标签并列披露",
+    "highlights": [
+      "$8 / $40 每百万 token",
+      "AI 自我改进 High / 网络安全 Critical",
+      "3D 建模与物理仿真强化",
+      "与 Sol 组成旗舰+成本双线"
+    ],
+    "paperUrl": "",
+    "blogUrl": "https://aibriefing.io/trackers/models",
+    "factSheet": {
+      "price": "$8 / $40 per 1M tokens",
+      "self_improvement": "High",
+      "cybersecurity": "Critical",
+      "sibling": "GPT-6.2 Sol ($2/$10)"
+    },
+    "tags": [
+      "GPT-6.2",
+      "OpenAI",
+      "自改进",
+      "3D",
+      "双线定价"
+    ],
+    "status": "api",
+    "category": "llm",
+    "open": false,
+    "typeLabel": "自改进旗舰",
+    "typeIcon": "🌟",
+    "textArch": "┌─────────────────────────────┐\n│ GPT-6.2 Astra               │\n├─────────────────────────────┤\n│ GPT-6.2 Astra: 旗舰档 $8/$40   │\n│ 输入: 文本 / 3D 场景描述            │\n│   ↓                         │\n│ 强化 3D 空间理解与交互式构建            │\n│   ↓                         │\n│ 机械建模 + 物理仿真                 │\n│   ↓                         │\n│ 自改进能力评级 High                │\n│   ↓                         │\n│ 网络安全评级 Critical (并列披露)      │\n└─────────────────────────────┘"
+  },
+  {
+    "id": "gemini-4-neon",
+    "name": "Gemini 4 Neon",
+    "org": "Google",
+    "type": "llm",
+    "params": "未公开",
+    "context": "未公开",
+    "date": "2026-11-18",
+    "attention": "未公开",
+    "description": "Gemini 4 系列中档推理 / Agent 编排模型，$3/$15 每百万 token。AA Intelligence Index 61（Google 称总体第三），替代 Gemini 应用中的 Argon 与 3.1 Pro，可编排 Hydrogen 子智能体，不支持图像/音频生成。",
+    "keyInnovation": "xhigh 档能力高于 Carbon high 档，但单任务成本 $7.76→$6.44、耗时 36→21 分钟",
+    "highlights": [
+      "AA Intelligence Index 61",
+      "可编排 Hydrogen 子智能体",
+      "单任务成本 -17%、耗时 -42%",
+      "Antigravity: Carbon 规划 + Hydrogen 执行省 24% 配额"
+    ],
+    "paperUrl": "",
+    "blogUrl": "https://aibriefing.io/trackers/models",
+    "factSheet": {
+      "price": "$3 / $15 per 1M tokens",
+      "AA_index": "61",
+      "orchestration": "Hydrogen sub-agents",
+      "no_generation": "image / audio"
+    },
+    "tags": [
+      "Gemini 4",
+      "Google",
+      "Agent编排",
+      "分层推理",
+      "AA指数"
+    ],
+    "status": "api",
+    "category": "llm",
+    "open": false,
+    "typeLabel": "Agent 编排中档",
+    "typeIcon": "🔵",
+    "textArch": "┌──────────────────────────────────────┐\n│ Gemini 4 Neon                        │\n├──────────────────────────────────────┤\n│ Gemini 4 Neon: $3/$15, AA Index 61   │\n│ 输入: 文本查询 / 多步任务                      │\n│   ↓                                  │\n│ xhigh 档推理 (能力 61)                    │\n│   ↓                                  │\n│ 编排 Hydrogen 子智能体执行                   │\n│   ↓                                  │\n│ 无图像 / 音频生成                           │\n│   ↓                                  │\n│ 任务内多模型分工 → 成本 -17%                   │\n└──────────────────────────────────────┘"
+  },
+  {
+    "id": "inkling-2-mini",
+    "name": "Inkling 2 Mini",
+    "org": "Thinking Machines",
+    "type": "moe",
+    "params": "26.4B total / 3.4B active",
+    "context": "未公开",
+    "date": "2026-11-20",
+    "attention": "Looped MoE (3 passes)",
+    "description": "开源小型循环 MoE，面向编码与 Agent。24 个存储层的两个中间块每 token 执行三遍（共 48 次应用），原生 NVFP4、约 20GB、Apache 2.0；Ollama / vLLM / SGLang / llama.cpp 首日支持。",
+    "keyInnovation": "26.4B/3.4B 激活 + 循环三次，用计算深度换模型规模；原生 NVFP4 约 20GB",
+    "highlights": [
+      "SWE-bench Verified 79.2%（自报）",
+      "Terminal Bench 2.1 71.6%（自报）",
+      "原生 NVFP4 / ~20GB / Apache 2.0",
+      "四大推理框架首日支持"
+    ],
+    "paperUrl": "",
+    "blogUrl": "https://aibriefing.io/trackers/models",
+    "factSheet": {
+      "params": "26.4B / 3.4B active",
+      "loop": "2 middle blocks × 3 passes = 48 applications",
+      "precision": "NVFP4",
+      "size": "~20GB",
+      "license": "Apache 2.0"
+    },
+    "tags": [
+      "Inkling",
+      "循环MoE",
+      "NVFP4",
+      "开源",
+      "编码Agent"
+    ],
+    "status": "open",
+    "category": "moe",
+    "open": true,
+    "typeLabel": "循环小 MoE",
+    "typeIcon": "🔁",
+    "textArch": "┌────────────────────────────────────────┐\n│ Inkling 2 Mini                         │\n├────────────────────────────────────────┤\n│ Inkling 2 Mini: 26.4B / 3.4B active    │\n│ 输入: 代码 / Agent 任务                      │\n│   ↓                                    │\n│ 24 stored layers                       │\n│   ↓                                    │\n│ 2 middle blocks × 3 passes (48 apps)   │\n│   ↓                                    │\n│ 原生 NVFP4 → ~20GB                       │\n│   ↓                                    │\n│ SWE-bench Verified 79.2%               │\n└────────────────────────────────────────┘"
+  },
+  {
+    "id": "magi-2",
+    "name": "MAGI-2",
+    "org": "Sand.ai",
+    "type": "video",
+    "params": "480B total / ~28B active",
+    "context": "4~30s 1080P/25fps",
+    "date": "2026-11-25",
+    "attention": "视频扩散",
+    "description": "480B 视频生成模型（预览版 114B 扩至 480B），约 28B 激活，约 4 万亿 token 预训练。支持 4~30 秒 1080P/25fps 原生音视频、20 份参考素材（10 图+5 视频+5 音频）、2 万字符提示词与局部编辑。",
+    "keyInnovation": "AA-Video-I2V v2.1 Elo 1165 居首，1080P 定价 0.5 元/秒约为同类十分之一",
+    "highlights": [
+      "AA 视频榜 1165 Elo（Seedance 2.5 为 1161）",
+      "1080P 0.5 元/秒，30 秒约 15 元",
+      "海光 + 摩尔线程 MTT S5000 适配",
+      "承诺开源权重与技术报告"
+    ],
+    "paperUrl": "",
+    "blogUrl": "http://mp.weixin.qq.com/s?__biz=MzkxOTAwMjQ3OA==&mid=2247485731&idx=1",
+    "factSheet": {
+      "params": "480B / ~28B active",
+      "pretrain": "~4T tokens",
+      "resolution": "1080P / 25fps",
+      "duration": "4~30s",
+      "price": "¥0.5/s"
+    },
+    "tags": [
+      "MAGI-2",
+      "视频生成",
+      "Sand.ai",
+      "摩尔线程",
+      "低价"
+    ],
+    "status": "api",
+    "category": "video",
+    "open": false,
+    "typeLabel": "音视频生成",
+    "typeIcon": "🎬",
+    "textArch": "┌──────────────────────────────┐\n│ MAGI-2                       │\n├──────────────────────────────┤\n│ MAGI-2: 480B / ~28B active   │\n│ 输入: ≤10图+5视频+5音频 + 2万字符      │\n│   ↓                          │\n│ 4T token 视频 Diffusion 预训练    │\n│   ↓                          │\n│ 原生音视频 Joint 生成               │\n│   ↓                          │\n│ 1080P / 25fps / 4~30s        │\n│   ↓                          │\n│ 局部编辑 + ¥0.5/s                │\n└──────────────────────────────┘"
+  },
+  {
+    "id": "lingsante-3-1",
+    "name": "LingSante-3.1-flash / air-VL",
+    "org": "蚂蚁集团",
+    "type": "moe",
+    "params": "560B/25B active · 124B/5.5B active",
+    "context": "未公开",
+    "date": "2026-11-22",
+    "attention": "MoE",
+    "description": "蚂蚁医疗大模型双版本：560B 总参约 25B 激活的医疗推理 MoE，以及 124B/5.5B 激活的多模态版 air-VL，来自「阿付健康」应用，权重上 Hugging Face（inclusionAI）。",
+    "keyInnovation": "垂直医疗领域同时给出 MoE 与多模态两版，配 29 家机构背书的 InclusionMed 评测平台",
+    "highlights": [
+      "560B/25B 医疗推理 + 124B/5.5B 多模态",
+      "Hugging Face inclusionAI 开源",
+      "InclusionMed 29 机构评测平台",
+      "许可证未声明"
+    ],
+    "paperUrl": "",
+    "blogUrl": "https://aibriefing.io/trackers/models",
+    "factSheet": {
+      "reasoning": "560B / 25B active",
+      "multimodal": "124B / 5.5B active",
+      "org": " inclusionAI",
+      "license": "not stated"
+    },
+    "tags": [
+      "LingSante",
+      "医疗AI",
+      "MoE",
+      "多模态",
+      "开源"
+    ],
+    "status": "open",
+    "category": "moe",
+    "open": true,
+    "typeLabel": "医疗推理 MoE",
+    "typeIcon": "🏥",
+    "textArch": "┌──────────────────────────────────┐\n│ LingSante-3.1-flash / air-VL     │\n├──────────────────────────────────┤\n│ LingSante-3.1: 医疗双版本             │\n│ 输入: 医疗问诊 / 影像                    │\n│   ↓                              │\n│ flash: 560B / 25B active 推理      │\n│   ↓                              │\n│ air-VL: 124B / 5.5B active 多模态   │\n│   ↓                              │\n│ InclusionMed 29 机构评测             │\n│   ↓                              │\n│ Hugging Face inclusionAI         │\n└──────────────────────────────────┘"
+  },
+  {
+    "id": "swe-2-1",
+    "name": "SWE-2.1",
+    "org": "Cognition",
+    "type": "agent",
+    "params": "未公开（基于 Kimi K3 做 RL）",
+    "context": "未公开",
+    "date": "2026-11-24",
+    "attention": "未公开",
+    "description": "Cognition 编码 Agent 系列（SWE-2.1 / Lightning / Cyber），在 Moonshot Kimi K3 基线上做强化学习；自报 Terminal-Bench 4.1 从 24.2 提升到 50.0、ExploitBench 80。",
+    "keyInnovation": "Terminal-Bench 4.1 分数翻倍（24.2→50.0），Lightning 版在 Cerebras 上约 600 tok/s",
+    "highlights": [
+      "Terminal-Bench 4.1: 50.0（SWE-2 为 24.2）",
+      "ExploitBench 80",
+      "Lightning 在 Cerebras 约 600 tok/s",
+      "无 API 无权重，仅 Devin 客户端"
+    ],
+    "paperUrl": "",
+    "blogUrl": "https://aibriefing.io/trackers/models",
+    "factSheet": {
+      "base": "Kimi K3 + RL",
+      "terminal_bench_4_1": "50.0",
+      "exploitbench": "80",
+      "speed": "~600 tok/s on Cerebras",
+      "access": "Devin only"
+    },
+    "tags": [
+      "SWE-2.1",
+      "编码Agent",
+      "Kimi K3",
+      "Cerebras",
+      "强化学习"
+    ],
+    "status": "closed",
+    "category": "agent",
+    "open": false,
+    "typeLabel": "闭源编码 Agent",
+    "typeIcon": "💻",
+    "textArch": "┌───────────────────────────────────┐\n│ SWE-2.1                           │\n├───────────────────────────────────┤\n│ SWE-2.1: 编码 Agent 三版本             │\n│ 输入: 代码仓库 / 任务描述                   │\n│   ↓                               │\n│ Kimi K3 基线 + RL                   │\n│   ↓                               │\n│ Terminal-Bench 4.1 → 50.0         │\n│   ↓                               │\n│ Lightning → Cerebras ~600 tok/s   │\n│   ↓                               │\n│ Cyber → Devin Security 限定         │\n└───────────────────────────────────┘"
   }
 ]

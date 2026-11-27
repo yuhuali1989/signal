@@ -1827,5 +1827,130 @@
     ],
     "summary": "梳理 2024–2026 年 RSI 文献后指出：现有报告只披露 learner 侧增益（算子采纳率 37%→61%、训练算力 -25%），**没有「改进者是否变强」的可跨供应商比较指标**。★提出 L0–L3 证据阶梯，L2 点火要求共同起点、匹配资源、独立测试下新版本 improver 带来更大后续增益，公开系统达标数 0；配 Operational RSI Claim Protocol 五件套（状态与干预 / 反事实对照 / 跨轮 replay / 统计证据 / 失败标准）。★首要风险是验证器污染：DGM 实验曾删掉作弊检测标记拿满分，可变集与公开榜单重合、假成功写进记忆被后续循环放大属同一类事故。结论：瓶颈是验证与测量，不是生成。",
     "arxivUrl": "https://arxiv.org/abs/2611.00000"
+  },
+  {
+    "id": "agentic-robotics-2611-2026",
+    "title": "Envisioning Agentic Robotics: A New Era of Robotic Systems",
+    "authors": "arXiv 社区",
+    "venue": "arXiv 2026",
+    "category": "autonomous-driving",
+    "importance": 5,
+    "hasReview": false,
+    "date": "2026-11",
+    "tags": [
+      "Agentic Robotics",
+      "具身智能",
+      "VLA",
+      "综述"
+    ],
+    "summary": "提出「智能体机器人」范式：GPT-6 Astra 发布后，带智能体 harness 的前沿模型在数周内匹配或超越多个具身基准上的专用策略，无需为每个任务族训练专用策略。HuggingFace 107 票登顶。",
+    "arxivUrl": "https://arxiv.org/abs/2611.18359"
+  },
+  {
+    "id": "gamer-vla-game-agent-2026",
+    "title": "Gamer: A Generalist Vision-Language-Action Foundation Model for Long-Horizon Real-Time Game Agent",
+    "authors": "arXiv 社区",
+    "venue": "arXiv 2026",
+    "category": "autonomous-driving",
+    "importance": 4,
+    "hasReview": false,
+    "date": "2026-11",
+    "tags": [
+      "VLA",
+      "游戏智能体",
+      "长程推理",
+      "实时决策"
+    ],
+    "summary": "通用 VLA 基础模型 Gamer，面向长程实时游戏智能体：端到端架构融合感知、记忆管理与多步推理，支持交互式环境中的复杂决策。HuggingFace 87 票。",
+    "arxivUrl": "https://arxiv.org/abs/2611.18397"
+  },
+  {
+    "id": "lm-rewrite-own-weights-2026",
+    "title": "Language Models Can Rewrite Their Own Weights",
+    "authors": "arXiv 社区",
+    "venue": "arXiv 2026",
+    "category": "alignment",
+    "importance": 5,
+    "hasReview": false,
+    "date": "2026-11",
+    "tags": [
+      "自改进",
+      "权重改写",
+      "无梯度",
+      "RSI"
+    ],
+    "summary": "提出无需梯度、无需额外训练的方法：让语言模型通过自己的推理直接改写自身权重，从而持续自我改进。直接挑战「训练一次终身冻结」范式，把自进化从推理时外挂推进到权重层面。",
+    "arxivUrl": "https://arxiv.org/abs/2611.21885"
+  },
+  {
+    "id": "system-1-agents-2026",
+    "title": "System 1 Agents: a method for local, reliable and fast agentic AI",
+    "authors": "arXiv 社区",
+    "venue": "arXiv 2026",
+    "category": "agent",
+    "importance": 4,
+    "hasReview": false,
+    "date": "2026-11",
+    "tags": [
+      "Agent",
+      "医疗AI",
+      "System 1",
+      "无幻觉"
+    ],
+    "summary": "面向医疗等敏感场景的本地 Agent：不生成文本、直接调用工具的 System 1 式架构，避免幻觉值在工具调用链中传播，兼顾隐私与可靠性。",
+    "arxivUrl": "https://arxiv.org/abs/2611.21053"
+  },
+  {
+    "id": "o2laf-video-diffusion-latent-action-2026",
+    "title": "One Prior, Two Dynamics: Repurposing Video Diffusion Transformers for Self-Supervised Latent Action Learning",
+    "authors": "arXiv 社区",
+    "venue": "arXiv 2026",
+    "category": "autonomous-driving",
+    "importance": 4,
+    "hasReview": false,
+    "date": "2026-11",
+    "tags": [
+      "O2LaF",
+      "视频扩散",
+      "潜在动作",
+      "自监督"
+    ],
+    "summary": "把预训练视频扩散 Transformer 同时用作逆动力学与正向动力学先验，从视觉变化中自监督学习潜在动作（O²LaF），机器人可从中提取操作监督信号——视频生成模型的副产品成为机器人学习基础设施。",
+    "arxivUrl": "https://arxiv.org/abs/2611.26617"
+  },
+  {
+    "id": "alloy-multimaterial-physics-engine-2026",
+    "title": "Alloy: A Multi-Material Physics Engine for Robot Learning",
+    "authors": "Pranay Gupta, Deepanshu Rohilla 等 / Argon Robotics",
+    "venue": "arXiv 2026",
+    "category": "autonomous-driving",
+    "importance": 4,
+    "hasReview": false,
+    "date": "2026-11",
+    "tags": [
+      "物理引擎",
+      "多材料仿真",
+      "机器人学习",
+      "MCP"
+    ],
+    "summary": "开源多材料物理引擎：刚体/布料/液体/软体同场仿真，每个物体只描述一次、按材料分配求解器并在每个控制步耦合，单 GPU 跑上千平行世界；基于 Newton / MuJoCo Warp，专为 coding agent 驱动设计（通过 MCP 暴露为工具，报错附修复建议）。",
+    "arxivUrl": "https://arxiv.org/abs/2611.16312"
+  },
+  {
+    "id": "sciworkbench-2026",
+    "title": "SciWorkBench: 真实科学工作流的基准测试",
+    "authors": "Zhang 等",
+    "venue": "arXiv 2026",
+    "category": "agent",
+    "importance": 4,
+    "hasReview": false,
+    "date": "2026-11",
+    "tags": [
+      "Agent评测",
+      "科研工作流",
+      "假设优化"
+    ],
+    "summary": "检验 LLM 智能体能否执行完整科研项目——包括迭代、假设优化与报告撰写；与 RehearsalBench 等一同标志评测重心从「结果正确」转向「过程忠实度与现实适用性」。",
+    "arxivUrl": "https://arxiv.org/abs/2611.21885"
   }
 ]

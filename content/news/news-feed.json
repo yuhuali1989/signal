@@ -1,5 +1,438 @@
 [
   {
+    "date": "2026-11-27",
+    "importance": 5,
+    "category": "行业动态",
+    "categoryName": "行业动态",
+    "categoryIcon": "🏢",
+    "categoryColor": "blue",
+    "title": "Anthropic 以 83 美元登陆纳斯达克成史上最大 IPO，开盘涨 33% 市值破 2 万亿，随后跌破发行价",
+    "summary": "11-19 以代码 ANT 上市，发行 9.8 亿股 A 类股、定价 83 美元（越过 70~78 美元预期区间），开盘 111.50 美元、募资超 810 亿美元，Amazon 与 Google 持股市值约 3079 亿美元。11-24 盘前跌破发行价、当日收 76.60 美元跌 12.6%。",
+    "whyMatters": "★AI 公司估值第一次接受二级市场公开检验：一周内从「史上最大 IPO」到破发，说明商业化兑现比叙事更重要；Cloud 厂商早年算力协议兑现为持股浮盈，是 AI 基建投资回报的首个可观测样本。",
+    "source": "Anthropic Newsroom / TechCrunch / 财联社",
+    "url": "https://www.ainew.work/",
+    "tags": [
+      "Anthropic",
+      "IPO",
+      "纳斯达克",
+      "估值",
+      "二级市场"
+    ],
+    "id": "news-2026-11-27-1"
+  },
+  {
+    "date": "2026-11-27",
+    "importance": 5,
+    "category": "技术突破",
+    "categoryName": "技术突破",
+    "categoryIcon": "🔬",
+    "categoryColor": "green",
+    "title": "Claude 与数学家完成黎曼猜想形式化证明：1737 万行 Lean 代码，社区声明对正确性有充分信心",
+    "summary": "数学家 Levent Alpöge 与 Claude 联合完成黎曼猜想及广义黎曼猜想的形式化证明，产出 1737 万行代码；Lean 与 Mathlib 社区发布联合声明称对正确性有充分信心，打印成纸超 25 万页。",
+    "whyMatters": "★这是「可机检验证」取代「看起来合理」的标志性事件：形式化证明给 RL 提供了无争议的奖励信号，数学、代码、形式化科学因此成为前沿模型进步最快的领域；METR 同时指出开放任务进展仍慢，能力边界高度依赖验证器是否存在。",
+    "source": "36氪 / 极客AI周报",
+    "url": "https://www.36kr.com/p/4084981247841927",
+    "tags": [
+      "黎曼猜想",
+      "形式化证明",
+      "Lean",
+      "Claude",
+      "可验证奖励"
+    ],
+    "id": "news-2026-11-27-2"
+  },
+  {
+    "date": "2026-11-27",
+    "importance": 5,
+    "category": "行业动态",
+    "categoryName": "行业动态",
+    "categoryIcon": "🏢",
+    "categoryColor": "blue",
+    "title": "Claude Code 三名核心研发转投 OpenAI，Anthropic 股价破发后人才与估值同步承压",
+    "summary": "原 Claude Code 开发工程师 Thariq Shihipar 11-26 官宣加入 OpenAI，桌面版创建者 Anthony Morris 与产品负责人 Cat Wu 亦已确认或被爆加入；同期 Anthropic 11-24 股价跌 12.6% 收 76.60 美元、跌破 83 美元发行价。",
+    "whyMatters": "★AI 编码工具的人才流动直接进入二级市场叙事：Codex 与 Claude Code 的竞争从产品功能延伸到团队稳定性；上市后 core developer 离岗对估值的影响比发布新模型更直接。",
+    "source": "SegmentFault AI 日报",
+    "url": "https://segmentfault.com/a/1190000048429124",
+    "tags": [
+      "Claude Code",
+      "OpenAI",
+      "人才流动",
+      "Anthropic"
+    ],
+    "id": "news-2026-11-27-3"
+  },
+  {
+    "date": "2026-11-27",
+    "importance": 4,
+    "category": "安全与治理",
+    "categoryName": "安全与治理",
+    "categoryIcon": "🛡️",
+    "categoryColor": "red",
+    "title": "Uber 发布 AI 智能体安全治理框架：以动作恰当性判断替代静态权限控制，覆盖部署前到运行后",
+    "summary": "Uber 工程团队指出传统身份认证与 API 控制只能判断「能否访问」，无法判断智能体提议的动作在当下场景是否恰当；风险包括提示词注入、工具与记忆投毒、目标劫持、行为漂移及幻觉引发的危险操作。框架以用户请求、预期目的、权限与交互上下文为依据判断动作恰当性，三层机制覆盖部署前、运行时与部署后。",
+    "whyMatters": "★从「访问控制」升级到「动作恰当性判断」，是 Agent 治理的关键范式转变：静态权限无法约束上下文相关的危险行为，运行时策略层成为必需组件。",
+    "source": "SegmentFault AI 日报",
+    "url": "https://segmentfault.com/a/1190000048429124",
+    "tags": [
+      "Agent安全",
+      "Uber",
+      "提示词注入",
+      "动作治理"
+    ],
+    "id": "news-2026-11-27-4"
+  },
+  {
+    "date": "2026-11-27",
+    "importance": 4,
+    "category": "技术突破",
+    "categoryName": "技术突破",
+    "categoryIcon": "🔬",
+    "categoryColor": "green",
+    "title": "远景天机物理 AI 气象模型：45 天 / 5 公里 / 10 分钟预测，双模型闭环进入电力调度",
+    "summary": "在 2026 雄安气象人工智能国际研讨亮相，ECMWF AI Weather Quest 与中国国家气象中心示范计划综合排名均第一；实现未来 45 天、5km 空间分辨率、10 分钟时间分辨率预测；「远景天机 + 远景天枢」双模型架构形成感知—预测—执行闭环。台风季提前 72 小时预判三场台风，支撑 9 座风场 225 台风机抵御 44.65 m/s 极端风速。",
+    "whyMatters": "★物理 AI 第一次把「预测精度」直接接到「调度指令」：气象大模型不再只是科学任务，而是能源交易的决策前端；分钟级预测带来的满发小时提升是可量化的商业价值。",
+    "source": "新华网",
+    "url": "https://www.xinhuanet.com/energy/20261127/58ba3cd26ac746719174593983628172/c.html",
+    "tags": [
+      "远景天机",
+      "物理AI",
+      "气象模型",
+      "能源调度"
+    ],
+    "id": "news-2026-11-27-5"
+  },
+  {
+    "date": "2026-11-27",
+    "importance": 4,
+    "category": "行业动态",
+    "categoryName": "行业动态",
+    "categoryIcon": "🏢",
+    "categoryColor": "blue",
+    "title": "ElevenLabs 拟以 330 亿美元估值融资：ARR 从 6 亿增至 7 亿美元，较 9 月估值涨 50%",
+    "summary": "彭博社援引知情人士，英国 AI 语音公司 ElevenLabs 就新一轮融资早期磋商，目标估值 330 亿美元（9 月员工要约收购时 220 亿、提升 50%），计划 2027 年前三个月启动；ARR 从 9 月的 6 亿增至目前 7 亿美元，CEO 称希望 2028 年推进上市。",
+    "whyMatters": "★在 Anthropic 破发、AI 基建 CDS 创新高的同一周，语音赛道一级市场估值仍逆势上涨 50%——资本正从基建重资产转向有明确 ARR 的应用层。",
+    "source": "SegmentFault AI 日报（引彭博社）",
+    "url": "https://segmentfault.com/a/1190000048429124",
+    "tags": [
+      "ElevenLabs",
+      "融资",
+      "ARR",
+      "语音AI"
+    ],
+    "id": "news-2026-11-27-6"
+  },
+  {
+    "date": "2026-11-25",
+    "importance": 5,
+    "category": "模型发布",
+    "categoryName": "模型发布",
+    "categoryIcon": "🚀",
+    "categoryColor": "purple",
+    "title": "Sand.ai 发布 MAGI-2：480B 视频模型、1080P 每秒 0.5 元，AA 视频榜 Elo 1165 居首",
+    "summary": "总参数由预览版 114B 扩至 480B、单次激活约 28B，预训练约 4 万亿 token；支持 4~30 秒 1080P/25fps 原生音视频、最多 10 图 +5 视频 +5 音频共 20 份参考、最长 2 万字符提示词与局部编辑。AA-Video-I2V v2.1 得 1165 Elo 略高于 Seedance 2.5 的 1161；30 秒约 15 元，已完成海光、摩尔线程适配，承诺开源权重。",
+    "whyMatters": "★视频模型竞争从「能不能生成」转向「每秒多少钱」：0.5 元/秒约为同类十分之一，且首发商业化服务跑在摩尔线程 MTT S5000 + MUSA 栈上——价格战与国产算力适配第一次同时成为发布要点。",
+    "source": "Sand.ai 官方博客 / IT之家 / 上海证券报",
+    "url": "http://mp.weixin.qq.com/s?__biz=MzkxOTAwMjQ3OA==&mid=2247485731&idx=1",
+    "tags": [
+      "MAGI-2",
+      "Sand.ai",
+      "视频生成",
+      "摩尔线程",
+      "Elo"
+    ],
+    "id": "news-2026-11-25-1"
+  },
+  {
+    "date": "2026-11-25",
+    "importance": 5,
+    "category": "开源生态",
+    "categoryName": "开源生态",
+    "categoryIcon": "📦",
+    "categoryColor": "orange",
+    "title": "腾讯混元开源 Hy4 flash GGUF 四档量化：224B 模型跑进 64GB Mac mini，Q3_K 仅原体积 35%",
+    "summary": "经 AngelSlim 压缩工具箱开源 GGUF 权重与推理代码，原始 410.27GiB；Q4_K_M / Q3_K / IQ2-AH 等四档，Q3_K 为 144.70GiB（约 35%）、IQ2-AH 为 125.73GiB（降 69%）；配 Strata offload 可在 64GB Mac mini 运行。48GB 显存 10K 上下文平均 89 token/s，M5 Max 32K 下 47 token/s；四项评测 Q3_K 与原模型差距均 ≤0.4 分（DeepSWE v1.1 64.6→64.3）。",
+    "whyMatters": "★224B MoE 压到个人设备且评测掉分 ≤0.4，说明「量化 + offload」已能把旗舰级稀疏模型从云端搬到端侧；对比 11-16 发布的 0.5 元/2 元 API 定价，端侧部署成为同一模型的第三条分发路径。",
+    "source": "IT之家 / 凤凰网",
+    "url": "http://mp.weixin.qq.com/s?__biz=MzkxOTAwMjQ3OA==&mid=2247485731&idx=1",
+    "tags": [
+      "Hy4 flash",
+      "GGUF",
+      "量化",
+      "端侧",
+      "AngelSlim"
+    ],
+    "id": "news-2026-11-25-2"
+  },
+  {
+    "date": "2026-11-25",
+    "importance": 4,
+    "category": "模型发布",
+    "categoryName": "模型发布",
+    "categoryIcon": "🚀",
+    "categoryColor": "purple",
+    "title": "蚂蚁发布 LingSante MedGuard 医疗安全防护模型：27B 版 11 项风险检测 F1 87.4，开放 14588 条数据集",
+    "summary": "面向医疗 AI 流程审查环节，结合患者上下文与指定范围识别医疗安全/合规/伦理风险并定位需复核问题；训练用 1 个风险评审教师 + 6 个专项教师两阶段蒸馏到统一模型，27B 等权平均 F1 87.4、4B 82.3。同步开放与上海交大合作的 MedGuardBench：14588 条风险记录 + 578 张关联图像。",
+    "whyMatters": "★医疗 Agent 落地的关键缺口是「审查环节」而非生成能力：把风险识别独立成模型并开放带图像的数据集，让合规评测有了可复现基准；1+6 教师蒸馏是小模型做高价值审核的常见路径。",
+    "source": "智东西 / 网易新闻",
+    "url": "http://mp.weixin.qq.com/s?__biz=MzkxOTAwMjQ3OA==&mid=2247485731&idx=1",
+    "tags": [
+      "LingSante MedGuard",
+      "医疗AI",
+      "风险检测",
+      "蚂蚁",
+      "蒸馏"
+    ],
+    "id": "news-2026-11-25-3"
+  },
+  {
+    "date": "2026-11-25",
+    "importance": 4,
+    "category": "模型发布",
+    "categoryName": "模型发布",
+    "categoryIcon": "🚀",
+    "categoryColor": "purple",
+    "title": "Cognition 发布 SWE-2.1 系列：基于 Kimi K3 做 RL，Terminal-Bench 4.1 得 50.0、Lightning 版在 Cerebras 跑约 600 tok/s",
+    "summary": "包含 SWE-2.1 / Lightning / Cyber 三版，在 Moonshot Kimi K3 基线上做强化学习；公司自报 Terminal-Bench 4.1 从 SWE-2 的 24.2 提升到 50.0、ExploitBench 80。Lightning 跑在 Cerebras 上约 600 token/s，Cyber 仅限 Devin Security；仅 Devin Cloud/Desktop/CLI、无 API 无权重，12 月 8 日前免费。",
+    "whyMatters": "★编码 Agent 的自报分数翻倍（24.2→50.0）与 600 token/s 的推理速度组合，把「迭代速度」本身变成产品壁垒；闭源无 API 的策略说明 Cognition 选择用成品 Agent 而非模型授权变现。",
+    "source": "aibriefing model tracker",
+    "url": "https://aibriefing.io/trackers/models",
+    "tags": [
+      "SWE-2.1",
+      "Kimi K3",
+      "Cerebras",
+      "编码Agent"
+    ],
+    "id": "news-2026-11-25-4"
+  },
+  {
+    "date": "2026-11-25",
+    "importance": 5,
+    "category": "技术突破",
+    "categoryName": "技术突破",
+    "categoryIcon": "🔬",
+    "categoryColor": "green",
+    "title": "小鹏发布图灵具身智能架构：第二代 VLA 打通系统到硬件，IRON 机器人 76 自由度、2027Q1 进店实习",
+    "summary": "第八届科技日发布，以第二代 VLA 为基础，最新模型版本实现智能体自主闭环训练，训练速度提升 10~12 倍并具备递归自我进化与自我蒸馏能力。IRON 全身 76 自由度、超 1500 触点，手/臂/臀/腿/足触觉覆盖率超 80%，三颗图灵 AI 芯片支撑端侧大模型与全身运控。",
+    "whyMatters": "★「训练速度 10~12 倍 + 自我蒸馏」把具身智能的数据瓶颈从真机采集转向仿真与自生成；1500 触点与 80% 触觉覆盖说明行业正从视觉主导转向力/触觉主导的接触丰富操作。",
+    "source": "腾讯新闻 / 汽车之家",
+    "url": "http://mp.weixin.qq.com/s?__biz=MzkxOTAwMjQ3OA==&mid=2247485731&idx=1",
+    "tags": [
+      "图灵具身智能",
+      "VLA",
+      "IRON",
+      "触觉",
+      "小鹏"
+    ],
+    "id": "news-2026-11-25-5"
+  },
+  {
+    "date": "2026-11-25",
+    "importance": 4,
+    "category": "基础设施",
+    "categoryName": "基础设施",
+    "categoryIcon": "🔧",
+    "categoryColor": "yellow",
+    "title": "摩尔线程 MTT S5000 承载 MAGI-2 首发商业化视频生成：MUSA 软件栈完成算子与推理联合调优",
+    "summary": "摩尔线程与 Sand.ai 达成算力合作，搭载 MTT S5000 全功能 GPU 的智算集群 + 自研 MUSA 栈承载 MAGI-2 首发对外服务；从 Preview 到正式版针对算子适配、推理效率、运行稳定性、资源利用率与规模化部署联合调优。",
+    "whyMatters": "★国产 GPU 第一次承接旗舰视频模型的商业化首发而非仅做适配演示；MAGI-2 同时完成海光与摩尔线程适配，说明模型厂商正在把国产算力兼容性当作发布规格的一部分。",
+    "source": "腾讯新闻 / C114通信网",
+    "url": "http://mp.weixin.qq.com/s?__biz=MzkxOTAwMjQ3OA==&mid=2247485731&idx=1",
+    "tags": [
+      "MTT S5000",
+      "摩尔线程",
+      "MUSA",
+      "国产算力",
+      "视频生成"
+    ],
+    "id": "news-2026-11-25-6"
+  },
+  {
+    "date": "2026-11-24",
+    "importance": 5,
+    "category": "行业动态",
+    "categoryName": "行业动态",
+    "categoryIcon": "🏢",
+    "categoryColor": "blue",
+    "title": "英伟达治理与信用双承压：黄仁勋恢复 CEO 后表态，标普将 AA 评级列入负面观察，AI 相关 CDS 创纪录",
+    "summary": "黄仁勋 11-24 恢复 CEO 后称将「做更好的 CEO」；标普全球将其发行人及高级无抵押债务 AA 评级列入负面观察，管理与治理调整项由「正面」改为「中性」，若调查认定治理缺陷仍在 90 天内可能下调至 AA-。CoreWeave 五年期 CDS 单日升幅创纪录、隐含违约概率超 70%，甲骨文、Alphabet CDS 连续两日刷新历史纪录；纳指 100 盘中一度跌超 4% 触及技术性熊市门槛。",
+    "whyMatters": "★AI 基建举债扩张开始被信用市场重新定价：股价跌 40% 与 CDS 创新高同时发生，说明风险已从「估值回撤」传导到「融资成本」；关键人物依赖被写进评级方法，是 AI 龙头治理首次进入信用分析框架。",
+    "source": "财联社 / 新浪财经 / 腾讯新闻",
+    "url": "https://news.qq.com/rain/a/20261125A03MXH00",
+    "tags": [
+      "英伟达",
+      "黄仁勋",
+      "CDS",
+      "标普",
+      "AI基建"
+    ],
+    "id": "news-2026-11-24-1"
+  },
+  {
+    "date": "2026-11-24",
+    "importance": 4,
+    "category": "开源生态",
+    "categoryName": "开源生态",
+    "categoryIcon": "📦",
+    "categoryColor": "orange",
+    "title": "OpenAI 与 Cisco 开源 Linux 安全工具 Shirudo：为未打补丁系统提供防护",
+    "summary": "OpenAI 与网络设备商 Cisco 联合发布开源 Linux 安全工具 Shirudo，面向无法及时打补丁的系统提供补偿性防护。",
+    "whyMatters": "★模型厂商与网络设备商合作补位系统安全，是 Agent 大规模部署后攻击面外溢的直接回应；企业侧验证仍是落地前提。",
+    "source": "腾讯新闻",
+    "url": "https://news.qq.com/rain/a/20261125A03MXH00",
+    "tags": [
+      "Shirudo",
+      "OpenAI",
+      "Cisco",
+      "开源安全"
+    ],
+    "id": "news-2026-11-24-2"
+  },
+  {
+    "date": "2026-11-23",
+    "importance": 5,
+    "category": "模型发布",
+    "categoryName": "模型发布",
+    "categoryIcon": "🚀",
+    "categoryColor": "purple",
+    "title": "智谱 GLM-5.4 采用 Loop Transformer：28 层中间块每 token 跑两次，等效 2~3T 级模型",
+    "summary": "Z.ai 首个循环式（looped）模型，约 750B 参数；由 GLM-5 基座经继续训练转换而来，28 层中间块对每个 token 执行两遍，新增图像输入；仅在 Coding Plan、ZCode 与 Z.ai Chat 开放，API 与权重待安全评估后放出，未公布 benchmark。",
+    "whyMatters": "★「参数不变、计算深度加倍」成为 Scaling 之外的第三条线：与 Qwen4-Max 放大总参、Thinking Machines 循环 MoE 并列，三家同时押注 loop 结构；但官方未给分数，等效 2~3T 属厂商声明，需等第三方复现。",
+    "source": "aibriefing model tracker / 36氪",
+    "url": "https://aibriefing.io/trackers/models",
+    "tags": [
+      "GLM-5.4",
+      "Loop Transformer",
+      "智谱",
+      "循环计算"
+    ],
+    "id": "news-2026-11-23-1"
+  },
+  {
+    "date": "2026-11-22",
+    "importance": 4,
+    "category": "模型发布",
+    "categoryName": "模型发布",
+    "categoryIcon": "🚀",
+    "categoryColor": "purple",
+    "title": "蚂蚁 LingSante-3.1 开源：560B/25B 激活医疗推理 MoE + 124B/5.5B 多模态版",
+    "summary": "来自蚂蚁「阿付健康」应用，560B 总参约 25B 激活的医疗推理模型，以及 124B/5.5B 激活的多模态变体（air-VL），权重上 Hugging Face（inclusionAI）；同时推出由 29 家机构背书的 InclusionMed 评测平台，发布未说明许可证。",
+    "whyMatters": "★垂直领域大模型首次同时给出 MoE 与多模态两个版本并配行业评测平台；25B/5.5B 的低激活比说明医疗场景更看重推理成本而非参数规模，但许可证缺失会影响企业采用。",
+    "source": "aibriefing model tracker",
+    "url": "https://aibriefing.io/trackers/models",
+    "tags": [
+      "LingSante-3.1",
+      "医疗大模型",
+      "MoE",
+      "开源"
+    ],
+    "id": "news-2026-11-22-1"
+  },
+  {
+    "date": "2026-11-20",
+    "importance": 4,
+    "category": "模型发布",
+    "categoryName": "模型发布",
+    "categoryIcon": "🚀",
+    "categoryColor": "purple",
+    "title": "Thinking Machines 开源 Inkling 2 Mini：26.4B/3.4B 激活循环 MoE，原生 NVFP4、约 20GB",
+    "summary": "小型循环 MoE（编码与 Agent 方向），24 个存储层的两个中间块每 token 跑三遍（共 48 次应用）；原生 NVFP4、约 20GB、Apache 2.0；自报 SWE-bench Verified 79.2%、Terminal Bench 2.1 71.6%，Ollama / vLLM / SGLang / llama.cpp 首日支持。",
+    "whyMatters": "★26.4B 总参、3.4B 激活 + 循环三次，把「深度推理」从堆参数改成堆计算次数；NVFP4 原生 + 20GB 体积让单卡部署成现实，是开源小模型冲编码 Agent 场景的典型配置。",
+    "source": "aibriefing model tracker",
+    "url": "https://aibriefing.io/trackers/models",
+    "tags": [
+      "Inkling 2 Mini",
+      "NVFP4",
+      "循环MoE",
+      "开源",
+      "Thinking Machines"
+    ],
+    "id": "news-2026-11-20-1"
+  },
+  {
+    "date": "2026-11-18",
+    "importance": 5,
+    "category": "模型发布",
+    "categoryName": "模型发布",
+    "categoryIcon": "🚀",
+    "categoryColor": "purple",
+    "title": "Google Gemini 4 Neon 发布：AA 智能指数 61，可编排 Hydrogen 子智能体、单任务成本降 17%",
+    "summary": "定价 3/15 美元每百万 token，AA Intelligence Index 得 61（Google 称总体第三），替代 Gemini 应用中的 Argon 与 3.1 Pro；可调度 Hydrogen 子智能体，无图像/音频生成。xhigh 档比 Carbon 的 high 档高 1 分，输出 token 多约 15% 但单任务成本从 7.76 降至 6.44 美元、耗时 36 分钟缩至 21 分钟。",
+    "whyMatters": "★档位不再是简单能力阶梯：Neon 的 xhigh 用更低单价与更快吐字速度，在能力更高的同时把总账单与时间双降；Antigravity 让 Carbon 规划 + Hydrogen 执行，配额少用 24%、时间缩短 19%，任务内多模型分工开始产品化。",
+    "source": "aibriefing model tracker / 36氪",
+    "url": "https://aibriefing.io/trackers/models",
+    "tags": [
+      "Gemini 4 Neon",
+      "Hydrogen",
+      "Token账单",
+      "Google",
+      "模型分档"
+    ],
+    "id": "news-2026-11-18-1"
+  },
+  {
+    "date": "2026-11-17",
+    "importance": 5,
+    "category": "模型发布",
+    "categoryName": "模型发布",
+    "categoryIcon": "🚀",
+    "categoryColor": "purple",
+    "title": "OpenAI 发布 GPT-6.2 Astra / Sol 双线：首个自改进能力评为 High 的模型系列",
+    "summary": "Astra 旗舰定价 8/40 美元、Sol 成本档 2/10 美元每百万 token。两者均为 OpenAI 首批在「AI 自我改进」维度被评为 High 的模型，网络安全维度评为 Critical；Astra 延续 3D 空间理解与交互式场景构建优势，强化机械建模与物理仿真。",
+    "whyMatters": "★自改进能力被正式写入模型评级维度，同时网络安全同评 Critical——能力标签与风险标签第一次并列出现；双线定价覆盖复杂专业工作与日常多步骤任务，是「同一代能力分档变现」的典型。",
+    "source": "aibriefing model tracker / 每日经济新闻",
+    "url": "https://aibriefing.io/trackers/models",
+    "tags": [
+      "GPT-6.2",
+      "Astra",
+      "Sol",
+      "自改进",
+      "3D"
+    ],
+    "id": "news-2026-11-17-1"
+  },
+  {
+    "date": "2026-11-16",
+    "importance": 5,
+    "category": "模型发布",
+    "categoryName": "模型发布",
+    "categoryIcon": "🚀",
+    "categoryColor": "purple",
+    "title": "阿里发布 Qwen4-Max：2.4T 总参 / 71B 激活的 QSA MoE，原生视觉 + 百万上下文",
+    "summary": "全新一代基座模型采用基于 Qwen 稀疏注意力（QSA）的 MoE 架构，总参数 2.4T、每 token 激活 71B（比前代少 25%），原生视觉与长程任务稳定交付、百万上下文；API 与 Token Plan 同步开放，定价 1.50/4.50 美元每百万 token（输入/输出）。内部 Work360 评测 High 推理档 token 消耗降约 35%、单任务费用从 26.58 元降至 11.16 元。",
+    "whyMatters": "★「总参数继续放大、激活继续压小」成为国产旗舰的共同路线：2.4T/71B 的 3% 激活比，配合 35% 的推理 token 下降，说明商业竞争指标已从单价转向「完成一项任务的总账单」。",
+    "source": "千问AI 官方公众号 / 每日经济新闻",
+    "url": "https://news.qq.com/rain/a/20261117A02QUO00",
+    "tags": [
+      "Qwen4-Max",
+      "QSA",
+      "MoE",
+      "百万上下文",
+      "阿里"
+    ],
+    "id": "news-2026-11-16-1"
+  },
+  {
+    "date": "2026-11-16",
+    "importance": 5,
+    "category": "模型发布",
+    "categoryName": "模型发布",
+    "categoryIcon": "🚀",
+    "categoryColor": "purple",
+    "title": "腾讯混元发布 Hy4 flash：224B/12B 激活 + 64B Engram 记忆参数，输入 0.5 元/输出 2 元",
+    "summary": "总参数 224B（含 64B Engram 记忆参数）、激活 12B，支持多模态与 1M 上下文；每百万 token 输入 0.5 元、输出 2 元，命中缓存仅 0.02 元。官方称单任务成本约为 Hy4 正式版的 1/20，open weights 承诺未给日期。",
+    "whyMatters": "★「低价模型做漏斗、旗舰做溢价」第一次有了明码标价：0.02 元缓存命中价把高频重复调用的成本压到近乎免费，Engram 记忆参数则是把知识存储与推理参数解耦的新结构尝试。",
+    "source": "腾讯云公众号 / 每日经济新闻",
+    "url": "https://news.qq.com/rain/a/20261117A02QUO00",
+    "tags": [
+      "Hy4 flash",
+      "Engram",
+      "混元",
+      "低价",
+      "MoE"
+    ],
+    "id": "news-2026-11-16-2"
+  },
+  {
     "date": "2026-11-14",
     "importance": 5,
     "category": "模型发布",
