@@ -592,6 +592,261 @@ const BOM_TIERS = [
   },
 ];
 
+// ─── 产品形态：陪伴 + 个人 Agent + 教育 + 秘书 ─────────────────────────────────
+const COMPANION_DOMAINS = [
+  {
+    id: 'companion', icon: '💛', name: '情感陪伴', tagline: '主动 · 允许模糊',
+    color: '#e17055', bgColor: '#fff5f3',
+    inputs: '语音 · 表情 · 触控 · 在场感知',
+    model: '端侧小模型 + 云 LLM',
+    latency: '语音首包 ≤ 800 ms',
+    offline: '基础对话、招呼、表情',
+    metric: '第 30 天留存 / 日均互动时长',
+    decisions: ['主动一次即止，不追问', '不做拟人依恋养成', '情感偏好单独记忆库'],
+  },
+  {
+    id: 'agent', icon: '🧭', name: '个人 Agent', tagline: '有权限 · 要可审计',
+    color: '#6c5ce7', bgColor: '#f6f4ff',
+    inputs: '语音/文本指令 · 日历 · 待办 · 消息',
+    model: '云 LLM + 原子接口 / 工具调用',
+    latency: '异步任务可分钟级',
+    offline: '本地待办缓存、离线提醒',
+    metric: '任务完成率 / 误操作率 / 撤销率',
+    decisions: ['能拿结构化接口就不模拟点击', '任何对外动作二次确认', '全程审计日志可回放'],
+  },
+  {
+    id: 'education', icon: '📚', name: '教育', tagline: '克制 · 不报答案',
+    color: '#0984e3', bgColor: '#f2f9ff',
+    inputs: '俯拍图像 · 语音 · 作业本',
+    model: '端侧 OCR + 云教学大模型',
+    latency: '讲解首包 ≤ 1.5 s',
+    offline: '口算批改、背诵评测、本地题库',
+    metric: '整题 OCR ≥ 90% / 错因归因',
+    decisions: ['按整题而非单字符统计识别率', '分步讲解 + 知识点引用', '拒答策略顶住反复追问'],
+  },
+  {
+    id: 'secretary', icon: '🗓️', name: '秘书', tagline: '准确 · 不擅自行动',
+    color: '#00b894', bgColor: '#f1fbf7',
+    inputs: '日程 · 备忘 · 家长口信',
+    model: '云 LLM + 结构化输出',
+    latency: '≤ 1 s',
+    offline: '本地日程查询',
+    metric: '条目准确率 ≥ 99% / 越权次数 0',
+    decisions: ['只写草稿不自动发送', '结构化条目而非自由文本', '漏记与错记人工抽检'],
+  },
+];
+
+const ROLE_CONFLICTS = [
+  ['主动性', '高 · 主动搭话', '中 · 按触发', '中 · 按流程', '低 · 只响应'],
+  ['容错', '高 · 说错可略过', '低 · 动作可撤销', '中 · 答案不能错', '极低 · 错一次失信'],
+  ['权限', '无', '高 · 工具与消息', '低 · 只读题库', '中 · 日历与草稿'],
+  ['记忆', '情感偏好', '任务与历史', '学情档案', '日程与联系人'],
+  ['输出', '自由对话', '工具调用 + 确认', '分步讲解 + 引用', '结构化条目'],
+];
+
+const PRODUCT_LAYERS = [
+  { layer: '端侧常驻', what: '唤醒 / AEC / OCR 前处理 / 1.5B~3B INT4 / 学情摘要', why: '断网保底、隐私、首包延迟' },
+  { layer: '云端', what: '教学大模型 / 通用 LLM / 工具编排 / 内容审核 / 周报', why: '质量与算力主战场' },
+  { layer: '权限层', what: '角色路由表 / 工具白名单 / 二次确认 / 审计日志', why: '四角色隔离的执行点' },
+  { layer: '记忆层', what: '情感偏好 / 学情 / 日程 / 任务历史，四库分离', why: '防止跨角色污染' },
+  { layer: '输出层', what: '流式语音 / 分步讲解 / 结构化条目 / 家长周报', why: '各域各自的验收口径' },
+];
+
+const AFTER_SCHOOL = [
+  { time: '16:10', role: '陪伴', color: '#e17055', action: '感知孩子坐下，主动招呼一句，不追问' },
+  { time: '16:12', role: '教育', color: '#0984e3', action: '俯拍 → 版面分析 → 三分支 OCR → 题库匹配' },
+  { time: '16:14', role: '教育', color: '#0984e3', action: '分步讲解，孩子索要答案时坚持提示策略' },
+  { time: '16:35', role: '秘书', color: '#00b894', action: '写下明天带水彩笔，本地 + 云同步，不发送' },
+  { time: '16:36', role: 'Agent', color: '#6c5ce7', action: '只读关联：明天有美术课，要不要现在收书包？' },
+  { time: '16:50', role: '教育', color: '#0984e3', action: '错因写入学情库，不进陪伴上下文' },
+  { time: '17:30', role: '秘书', color: '#00b894', action: '生成家长周报：3 道错题、知识点、背诵评分' },
+];
+
+const PRODUCT_METRICS = [
+  ['语音首包', '≤ 800 ms', '语音结束到 TTS 首帧'],
+  ['打断响应', '≤ 300 ms', '插话到停止播放'],
+  ['讲解首包', '≤ 1.5 s', '拍题到第一句讲解'],
+  ['整题 OCR', '≥ 90%', '按整题计，非单字符'],
+  ['秘书条目准确率', '≥ 99%', '漏记 / 错记人工核对'],
+  ['Agent 误操作', '0 次', '未确认的对外动作'],
+  ['第 30 天留存', '≥ 60%', '行业部分产品 7 日留存 < 20%'],
+];
+
+const PRODUCT_DONTS = [
+  { text: '不替写作业、不直接报答案', sub: '教育角色的产品底线，也是模型约束' },
+  { text: '不做情感依赖型陪伴', sub: '拟人依恋会放大停服伤害' },
+  { text: '不自动对外发消息', sub: '所有对外动作二次确认、可撤销' },
+  { text: '不做全屋移动 / VLA 操作', sub: '四角色都发生在书桌 40×60 cm 内' },
+  { text: '不跨角色共享记忆', sub: '避免越界感，也降低隐私风险' },
+  { text: '不留原始语音与作业图像', sub: '上传即用即删，本地只留 30 天结构化摘要' },
+];
+
+const PRODUCT_ROADMAP = [
+  { phase: 'M0', name: '单角色 · 教育', gate: '整题 OCR ≥ 90%，讲解可核查' },
+  { phase: 'M1', name: '双角色 · 加秘书', gate: '条目准确率 ≥ 99%，0 越权' },
+  { phase: 'M2', name: '三角色 · 加陪伴', gate: '第 30 天留存 ≥ 60%' },
+  { phase: 'M3', name: '完整 · 加个人 Agent', gate: '任务完成率达标，误操作 0' },
+];
+
+function CompanionSection() {
+  const [activeDomain, setActiveDomain] = useState(null);
+  return (
+    <div className="mb-12">
+      <div className="mb-4">
+        <h2 className="text-lg font-bold text-gray-900 mb-1">🏠 产品形态：一机四角色</h2>
+        <p className="text-sm text-gray-500 leading-relaxed">
+          陪伴机器人 + 个人 Agent + 教育 + 秘书。难点不是多装三个模型，而是四种角色对「主动性、容错、权限」的要求互相冲突——先定角色路由与权限分级，再谈模型选型。点击卡片展开。
+        </p>
+      </div>
+
+      <div className="grid sm:grid-cols-2 gap-3 mb-6">
+        {COMPANION_DOMAINS.map(d => (
+          <div key={d.id}
+            className="rounded-2xl border-2 overflow-hidden cursor-pointer transition-all"
+            style={{ borderColor: activeDomain === d.id ? d.color : d.color + '33' }}
+            onClick={() => setActiveDomain(activeDomain === d.id ? null : d.id)}>
+            <div className="flex items-center gap-3 p-4" style={{ background: activeDomain === d.id ? d.bgColor : 'white' }}>
+              <span className="text-2xl">{d.icon}</span>
+              <div className="flex-1 min-w-0">
+                <div className="font-bold text-gray-900 text-sm">{d.name}</div>
+                <div className="text-[11px] text-gray-500">{d.tagline}</div>
+              </div>
+              <span className="text-gray-400 text-xs">{activeDomain === d.id ? '▲' : '▼'}</span>
+            </div>
+            {activeDomain === d.id && (
+              <div className="px-4 pb-4 border-t" style={{ borderColor: d.color + '22' }}>
+                <div className="mt-3 space-y-1.5 text-[12px]">
+                  {[
+                    ['输入', d.inputs], ['模型', d.model], ['延迟', d.latency],
+                    ['断网可用', d.offline], ['验收指标', d.metric],
+                  ].map(([k, v]) => (
+                    <div key={k} className="flex gap-2">
+                      <span className="w-16 flex-shrink-0 text-gray-400">{k}</span>
+                      <span className="text-gray-700">{v}</span>
+                    </div>
+                  ))}
+                </div>
+                <div className="mt-3 space-y-1">
+                  {d.decisions.map((x, i) => (
+                    <div key={i} className="text-[12px] text-gray-600 flex gap-2">
+                      <span style={{ color: d.color }}>▸</span><span>{x}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
+        ))}
+      </div>
+
+      <div className="rounded-2xl border border-gray-100 p-5 mb-6">
+        <h3 className="text-base font-bold text-gray-900 mb-1">⚖️ 四角色冲突矩阵</h3>
+        <p className="text-[12px] text-gray-500 mb-3">同一台设备里，四种要求不能由一句 system prompt 调和</p>
+        <div className="overflow-x-auto">
+          <table className="w-full text-[12px] border-collapse">
+            <thead>
+              <tr className="text-left text-gray-500 border-b border-gray-100">
+                {['维度', '陪伴', '个人 Agent', '教育', '秘书'].map(h => (
+                  <th key={h} className="py-2 pr-3 font-medium whitespace-nowrap">{h}</th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {ROLE_CONFLICTS.map(row => (
+                <tr key={row[0]} className="border-b border-gray-50 last:border-0">
+                  {row.map((cell, i) => (
+                    <td key={i} className={`py-2 pr-3 ${i === 0 ? 'font-semibold text-gray-700' : 'text-gray-600'}`}>{cell}</td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <div className="mt-4 space-y-1.5">
+          {[
+            '① 角色由入口决定，不由模型猜：作业键 / 摄像头检测 → 教育，「帮我记一下」→ 秘书，其余空闲态 → 陪伴',
+            '② 权限按角色授予：教育不写日历、不发送消息；Agent 对外动作必须二次确认',
+            '③ 记忆按角色分库：学情不进闲聊上下文，日程不进「猜你想聊什么」',
+          ].map((x, i) => (
+            <div key={i} className="text-[12px] text-gray-700 bg-purple-50/50 rounded-lg px-3 py-2">{x}</div>
+          ))}
+        </div>
+      </div>
+
+      <div className="rounded-2xl border border-gray-100 p-5 mb-6">
+        <h3 className="text-base font-bold text-gray-900 mb-3">🧱 端云分层</h3>
+        <div className="space-y-2">
+          {PRODUCT_LAYERS.map(r => (
+            <div key={r.layer} className="flex items-start gap-3 text-[12px] py-1.5 border-b border-gray-50 last:border-0">
+              <span className="w-20 flex-shrink-0 font-semibold text-gray-700">{r.layer}</span>
+              <span className="flex-1 text-gray-600">{r.what}</span>
+              <span className="w-32 flex-shrink-0 text-gray-400 text-right hidden sm:block">{r.why}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div className="rounded-2xl border border-gray-100 p-5 mb-6 bg-gray-50">
+        <h3 className="text-base font-bold text-gray-900 mb-1">🕓 放学后 90 分钟</h3>
+        <p className="text-[12px] text-gray-500 mb-4">七次角色切换全部由入口或显式指令触发，模型不自己判断「现在演谁」</p>
+        <div className="space-y-2">
+          {AFTER_SCHOOL.map((row, i) => (
+            <div key={i} className="flex items-center gap-3 text-[12px]">
+              <span className="w-12 flex-shrink-0 font-mono text-gray-400">{row.time}</span>
+              <span className="w-2 h-2 rounded-full flex-shrink-0" style={{ background: row.color }}></span>
+              <span className="w-14 flex-shrink-0 font-medium" style={{ color: row.color }}>{row.role}</span>
+              <span className="flex-1 text-gray-600">{row.action}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div className="grid sm:grid-cols-2 gap-6 mb-6">
+        <div className="rounded-2xl border border-gray-100 p-5">
+          <h3 className="text-base font-bold text-gray-900 mb-3">📏 可验收指标</h3>
+          <div className="space-y-1.5">
+            {PRODUCT_METRICS.map(([k, v, note]) => (
+              <div key={k} className="flex items-start gap-2 text-[12px] border-b border-gray-50 pb-1.5 last:border-0">
+                <span className="w-28 flex-shrink-0 text-gray-600">{k}</span>
+                <span className="w-16 flex-shrink-0 font-mono font-bold text-purple-600">{v}</span>
+                <span className="flex-1 text-gray-400 text-[11px]">{note}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+        <div className="rounded-2xl border border-gray-100 p-5">
+          <h3 className="text-base font-bold text-gray-900 mb-3">🚫 不做清单</h3>
+          <div className="space-y-0.5">
+            {PRODUCT_DONTS.map((x, i) => (
+              <CheckItem key={i} text={x.text} sub={x.sub} />
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <div className="rounded-2xl border border-gray-100 p-5 mb-5">
+        <h3 className="text-base font-bold text-gray-900 mb-3">📅 路线图：先做最可核查的，最后做最不可控的</h3>
+        <div className="flex flex-wrap gap-2">
+          {PRODUCT_ROADMAP.map((r, i) => (
+            <React.Fragment key={r.phase}>
+              <div className="flex-1 min-w-[140px] rounded-xl border border-gray-100 p-3">
+                <div className="text-[11px] font-mono text-purple-600 font-bold">{r.phase}</div>
+                <div className="text-[12px] font-semibold text-gray-800 mt-0.5">{r.name}</div>
+                <div className="text-[11px] text-gray-400 mt-1">{r.gate}</div>
+              </div>
+              {i < PRODUCT_ROADMAP.length - 1 && <span className="self-center text-gray-300">→</span>}
+            </React.Fragment>
+          ))}
+        </div>
+      </div>
+
+      <div className="rounded-xl bg-purple-50 border border-purple-100 px-4 py-3 text-[12px] text-gray-700 leading-relaxed">
+        一机四角色的难点从来不是「四个模型够不够强」，而是同一设备里四种对主动性、容错与权限的要求如何不互相污染。把路由、权限、记忆做对，模型选型只需要够用，不需要最强。
+      </div>
+    </div>
+  );
+}
+
 // ─── StepCard 组件 ────────────────────────────────────────────────────────────
 function StepCard({ step, isActive, onToggle }) {
   return (
@@ -766,6 +1021,9 @@ export default function RobotGuidePage() {
           </div>
         </div>
 
+        {/* ─── 产品形态：一机四角色 ─── */}
+        <CompanionSection />
+
         {/* ─── 关键时间线 ─── */}
         <div className="mb-10 rounded-2xl border border-gray-100 p-5 bg-gray-50">
           <h2 className="text-base font-bold text-gray-900 mb-4">📅 参考时间线（入门套件 · 单人）</h2>
@@ -794,6 +1052,7 @@ export default function RobotGuidePage() {
           <h2 className="text-base font-bold text-gray-900 mb-3">📖 配套资源</h2>
           <div className="grid sm:grid-cols-2 gap-3">
             {[
+              { icon: '🏠', title: '一机四角色产品方案', desc: '陪伴 + 个人 Agent + 教育 + 秘书的完整判断与指标', href: '/articles/companion-agent-education-secretary-2026-11' },
               { icon: '⚙️', title: '硬件知识体系', desc: '通用接口·机器人·自动驾驶·无人机·材料', href: '/hardware/' },
               { icon: '🚗', title: 'VLA · 自动驾驶', desc: 'VLA 架构·数据管线·端侧推理', href: '/vla/' },
               { icon: '📖', title: '机器人入门书籍', desc: '5 章系统教程：材料→传感器→控制→仿真→集成', href: '/books/' },

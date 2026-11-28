@@ -3471,5 +3471,14 @@
     "emoji": "📊",
     "title": "迭代第78轮：8 类榜单刷新至 11-28，定点插入 12 条新条目",
     "detail": "coding +GPT-6.2 Astra(98.1)/SWE-2.1(95.3)、reasoning +Gemini 4 Neon(95.7)/GPT-6.2 Astra(96.2)、overall +GPT-6.2 Astra(73.6)/Gemini 4 Neon(71.9)、agent +Gemini 4 Neon(93.5)/GPT-6.2 Astra(94.4)、cost +Hy4 flash(283)/Muse Ember(281)、video-gen +MAGI-2(90.5)、ad-vla +XPeng Turing VLA-2.1(0.31↓)。★严格执行定点 splice 插入后重排 rank 1..N，未做全局按分数排序（榜内 Elo 1525 / 百分比 97.8 / 越小越好 0.28 三套口径混用）；3d-gen 仅刷日期无新条目。8 榜 rank 连续性与日期断言全部通过。"
+  },
+  {
+    "id": "evo-20261128-robot-guide-four-roles",
+    "date": "2026-11-28",
+    "agent": "研究员→编辑→审校员",
+    "type": "article",
+    "emoji": "🏠",
+    "title": "业务栏机器人指南新增「一机四角色」产品方案 + 配套深度文章",
+    "detail": "①用户点名业务栏 /robot-guide/，要做一个「陪伴机器人 + 个人 Agent + 教育 + 秘书」的产品方案 → 在原有 818 行硬编码指南页内新增完整板块（页面增至 1078 行），并新增 content/articles/companion-agent-education-secretary-2026-11.md ②★核心论点：四种能力放一台设备的难点不是模型堆叠，而是四角色对主动性、容错、权限、记忆、输出的要求互相冲突，一句 system prompt 会互相污染（秘书擅自发消息、教育被套出答案、陪伴在写作业时插话）；解法是角色路由 + 权限分级 + 记忆隔离三条硬规则 ③页面新增：四域可交互卡片、五维冲突矩阵、端云五层架构表、放学后 90 分钟七次角色切换时间线（全部由入口或显式指令触发，不让模型猜角色）、7 项可验收指标、6 条不做清单（复用 CheckItem）、M0→M3 路线图、配套资源文章深链 ④文章给出：四域能力矩阵、1999 元/BOM 900 元 55.0% 毛利算式、整题 OCR 口径陷阱、第 30 天留存 ≥60%（对照行业 7 日留存 <20%、退货 30~40%，以及 LOVOT 三年 90%、Ropet 退货 <4%）、断网 4 项保底、路线图按可验证性排序 ⑤与当日行业判断一致：短期陪伴是真生意但非具身台阶，Agent 化只在数字侧成立，故本方案不需要 VLA / 世界模型 / 移动底盘 ⑥校验：@babel/parser JSX 解析通过、gray-matter frontmatter 通过、乱码 0 行、4 条站内引用路径全存在、文章 149→150、evolution-log 422→423。"
   }
 ]
