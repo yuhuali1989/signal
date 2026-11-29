@@ -3480,5 +3480,14 @@
     "emoji": "🏠",
     "title": "业务栏机器人指南新增「一机四角色」产品方案 + 配套深度文章",
     "detail": "①用户点名业务栏 /robot-guide/，要做一个「陪伴机器人 + 个人 Agent + 教育 + 秘书」的产品方案 → 在原有 818 行硬编码指南页内新增完整板块（页面增至 1078 行），并新增 content/articles/companion-agent-education-secretary-2026-11.md ②★核心论点：四种能力放一台设备的难点不是模型堆叠，而是四角色对主动性、容错、权限、记忆、输出的要求互相冲突，一句 system prompt 会互相污染（秘书擅自发消息、教育被套出答案、陪伴在写作业时插话）；解法是角色路由 + 权限分级 + 记忆隔离三条硬规则 ③页面新增：四域可交互卡片、五维冲突矩阵、端云五层架构表、放学后 90 分钟七次角色切换时间线（全部由入口或显式指令触发，不让模型猜角色）、7 项可验收指标、6 条不做清单（复用 CheckItem）、M0→M3 路线图、配套资源文章深链 ④文章给出：四域能力矩阵、1999 元/BOM 900 元 55.0% 毛利算式、整题 OCR 口径陷阱、第 30 天留存 ≥60%（对照行业 7 日留存 <20%、退货 30~40%，以及 LOVOT 三年 90%、Ropet 退货 <4%）、断网 4 项保底、路线图按可验证性排序 ⑤与当日行业判断一致：短期陪伴是真生意但非具身台阶，Agent 化只在数字侧成立，故本方案不需要 VLA / 世界模型 / 移动底盘 ⑥校验：@babel/parser JSX 解析通过、gray-matter frontmatter 通过、乱码 0 行、4 条站内引用路径全存在、文章 149→150、evolution-log 422→423。"
+  },
+  {
+    "id": "evo-20261129-robot-guide-dev-board",
+    "date": "2026-11-29",
+    "agent": "研究员→编辑→审校员",
+    "type": "article",
+    "emoji": "🔌",
+    "title": "业务栏机器人指南新增「开发板入门」板块 + 配套深度文章",
+    "detail": "①用户「机器人 继续开发版入门」→ 经确认选择在业务栏 /robot-guide/ 继续开发（非续写暂停的家教机器人全书），新增开发板入门板块 ②★核心论点：四块板不是四选一而是四层分工（MCU 实时层 / 感知层硬件时间戳 / 编排层 ROS 2 与录包 / 推理层才谈算力）；第一块板不需要能跑 VLA，只需稳定录出带时间戳的一包数据；具身瓶颈是有效数据而非开发板 TOPS ③页面 1077→1257 行：四款板卡可交互卡片（ESP32/STM32 ¥20~200、树莓派5/RK3576 ¥400~900、RK3588 ¥700~1500、Jetson Orin NX/AGX ¥3000~12000，各给职责/适合/不适合/三条选型要点）、四层职责表、一天跑通四步（点亮接线→ROS 2 起 usb_cam 节点并 topic hz 实测帧率→ros2 bag record 必带 /tf /tf_static→ros2 bag play --clock 与转 LeRobot，每步带验收信号，复用 CodeBlock）、六个新手坑 CheckItem、数据格式四层链路 ④配套文章 content/articles/dev-board-starter-kit-2026-11.md（约 5.5K 字符 / 5 段代码）：三条选型判断（decode 是访存密集先比 GB/s、生态成本大于硬件成本、先看 JetPack/L4T 与 ROS 2 兼容矩阵）、bag_to_lerobot.py 最小骨架（CompressedImage 用 cv2.imdecode、Image 用 CvBridge、step 含行对齐填充）、照片在 bag 里仍是 JPEG 只是多了 header.stamp 与 frame_id、四层格式链路（采集 MP4/JPEG→录制 rosbag/MCAP→转换 parquet/LeRobot→训练 DataLoader）、★伪时间戳判据（dt 中位数精确等于 1/fps 且 p95/max 无抖动即为 MP4 转出）、什么时候才该加钱三级信号 ⑤配套资源新增文章深链，与 11-28 一机四角色方案互补（产品定义 vs 开发上手）⑥校验：@babel/parser JSX 解析通过、gray-matter frontmatter 通过、代码块配对、乱码 0 行、引用路径全存在、中性化自检 0 处敏感信息 ⑦ai-wiki 快照 文章 150→151、进化日志 423→424；两章未完成的家教机器人书草稿仍保持 untracked 不提交。"
   }
 ]

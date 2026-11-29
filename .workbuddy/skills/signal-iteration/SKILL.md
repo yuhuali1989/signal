@@ -253,6 +253,9 @@ cd E:/workbuddy/signal/signal && GIT_TERMINAL_PROMPT=0 git push origin main
 | ★全部 md 都是 CRLF | `content/**/*.md` 无一例外是 `\r\n`。正则里写 `\n` 或 `^xxx:\n((?:  - .*\n)+)` 会**静默匹配失败**（曾导致 142 篇里只处理了 78 篇）→ 一律写 `\r?\n`，`$` 前留 `\r?`，写回时用检测到的 EOL（`raw.includes('\r\n') ? '\r\n' : '\n'`） |
 | ★正则改写 tags/frontmatter 可能拼成一行 | 追加列表项时若换行处理错，会产生 `  - "A"  - "B"` 这种拼行 → **首页 500**。改完**必须**跑 `check_frontmatter.mjs` 且 curl 首页确认 200；发现拼行用 `^([ \t]*-[ \t]*"[^"]*")[ \t]*(-[ \t]*".*")$` 拆回两行 |
 | 批量改 md 前 | 先用 `git checkout -- <dir>` 确认可回滚；脚本分小步跑，每步后跑 frontmatter 校验，别一次改完全量才验 |
+| ★硬编码页面新增可交互板块 | 业务栏 `src/app/robot-guide/page.js` 一类页面**不读 JSON**，内容全写在 page.js 里。新增板块：①复用页面已有组件（`CodeBlock` / `CheckItem` / 可展开卡片），保持视觉一致 ②数据常量定义在组件前，组件内用 `useState` 管展开态 ③按阅读顺序插入（BOM → 入门 → 产品形态 → 时间线）④配套资源列表加深链到新文章，slug = 文件名去 `.md` ⑤**必须额外跑 `@babel/parser` JSX 解析**：frontmatter 校验只查 md，挡不住页面语法错 ⑥再跑 `npm run build` 确认页面与新文章路由都预渲染 |
+| ★用户短句措辞歧义先确认 | 如「机器人 继续开发版入门」既可能是继续改页面、也可能是续写暂停的书。页面改动要构建推送，猜错回滚成本高 → 用 `AskUserQuestion` 给 2–4 个具体选项（含推荐项）一次确认，别直接猜，也别反复追问 |
+| ★工作区有未跟踪草稿时精确 add | `content/books/tutor-robot-engineering-book-ch01/ch02.md` 是用户明确「先不写书 / 不要写到 signal 对外」的草稿，长期 untracked。任何站点改动提交都必须逐文件 `git add`（ai-wiki.md / evolution-log.json / page.js / 新文章），**绝不 `git add -A`**；提交后复验草稿仍为 untracked |
 
 ## 资源
 - `scripts/qa_check.mjs` — 数据质检（JSON / id 唯一 / 字段完整 / rank 连续）

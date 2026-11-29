@@ -847,6 +847,181 @@ function CompanionSection() {
   );
 }
 
+// ─── 开发板入门 ────────────────────────────────────────────────────────────────
+const DEV_BOARDS = [
+  {
+    id: 'mcu', icon: '🔧', name: 'ESP32 / STM32', tagline: '实时控制层 · 100~1000 Hz',
+    color: '#0f6e56', bgColor: '#e1f5ee', price: '¥20~200',
+    role: '电机 / 舵机 / 传感器 IO',
+    fits: '跑 FreeRTOS 或裸机，管 PWM、编码器采样、CAN、急停。控制周期稳定在 1 ms',
+    notFits: '跑不了 Linux、ROS 2 与任何视觉模型',
+    picks: ['先选带 CAN 与硬件编码器接口的型号', '急停与限位必须走硬件回路，不要只靠软件', '与上位机用串口 / CAN 传指令，别自己造协议'],
+  },
+  {
+    id: 'sbc', icon: '🍓', name: '树莓派 5 / RK3576', tagline: '入门主控 · 先跑通链路',
+    color: '#854f0b', bgColor: '#faeeda', price: '¥400~900',
+    role: 'ROS 2 节点 / 采集编排 / 轻量推理',
+    fits: '4~8 核 ARM + 8~16 GB，能跑 ROS 2、USB 相机、rosbag 录制；端侧 1.5B INT4 约 20 tok/s（实测口径）',
+    notFits: '内存带宽有限，跑 7B 以上会卡；没有 CUDA 生态',
+    picks: ['优先 NVMe / SSD 启动，SD 卡连续写 bag 容易掉帧', '先选有主动散热的板子，长时间采集别用被动散热', '把重推理放云端，本地只做采集与预处理'],
+  },
+  {
+    id: 'edge', icon: '⚡', name: 'RK3588 / RK3576', tagline: '国产 NPU · 端侧性价比',
+    color: '#185fa5', bgColor: '#e6f1fb', price: '¥700~1500',
+    role: '视觉前处理 / 小模型常驻 / 唤醒',
+    fits: '6 TOPS NPU + 8~32 GB，RKNN 跑检测与 OCR；整机 8~10 W，适合电池供电',
+    notFits: '算子覆盖不全，PyTorch 模型常要转换与重写；生态弱于 CUDA',
+    picks: ['先查目标模型算子是否在 RKNN 支持列表里，再买板', 'NPU 与 CPU 共享内存带宽，别只看 TOPS', '做产品要评估 SDK 长期维护与供货周期'],
+  },
+  {
+    id: 'gpu', icon: '🎮', name: 'Jetson Orin NX / AGX', tagline: 'CUDA 主力 · VLA 端侧部署',
+    color: '#534ab7', bgColor: '#eeedfe', price: '¥3000~12000',
+    role: '模型推理 / TensorRT 量化 / 训练后部署',
+    fits: 'Orin NX 16 GB 约 100 TOPS、102 GB/s；AGX 64 GB 约 275 TOPS、204.8 GB/s。CUDA + TensorRT 生态最完整',
+    notFits: '贵、功耗高、供货与散热要单独设计；不是入门第一块板',
+    picks: ['先确认 JetPack / L4T 版本与 ROS 2 发行版的兼容矩阵', 'decode 阶段瓶颈是内存带宽，不是 TOPS', '用 nvme 启动 + 主动散热，别用 SD 卡'],
+  },
+];
+
+const BOARD_LAYERS = [
+  ['实时层', 'MCU（ESP32 / STM32）', '硬实时、失败可降级、不参与智能决策'],
+  ['采集层', '相机 + IMU + 编码器', '带硬件时间戳，统一时钟是数据能否用的前提'],
+  ['编排层', '入门主控（树莓派 / RK）', 'ROS 2 节点、rosbag 录制、任务状态机'],
+  ['推理层', 'Jetson / 云端', 'VLA 模型、TensorRT 量化、按需弹性'],
+];
+
+const FIRST_LESSON = [
+  { n: '01', title: '点亮与接线', code: '# 先只验证供电与通信，不接模型\nsudo apt install -y python3-pip can-utils\ncandump can0            # 确认 MCU 有帧上来\nip -br link             # 确认相机 / 网卡被识别', note: '验收：能看到 MCU 心跳、相机出现在 /dev/video*' },
+  { n: '02', title: 'ROS 2 起第一个节点', code: 'source /opt/ros/humble/setup.bash\nros2 run usb_cam usb_cam_node_exe --ros-args \\\n  -p video_device:=/dev/video0 -p framerate:=30.0\nros2 topic hz /image_raw   # 确认真实帧率与抖动', note: '验收：topic hz 稳定，不是标称 30 就算 30' },
+  { n: '03', title: '录第一包 rosbag', code: 'ros2 bag record -o session_001 \\\n  /image_raw /camera_info /imu/data /joint_states /cmd_vel \\\n  /tf /tf_static\nros2 bag info session_001', note: '★ /tf 与 /tf_static 必须一起录，否则位姿链断裂' },
+  { n: '04', title: '回放与导出', code: 'ros2 bag play session_001 --clock\n# 训练侧要转 parquet / LeRobot，bag 不是训练格式\npython3 bag_to_lerobot.py --bag session_001 --out ds_001', note: '验收：能确定回放，且导出样本里 (o_t, a_t) 时间对齐' },
+];
+
+const BOARD_PITFALLS = [
+  { text: '别用 TOPS 选板', sub: '自回归 decode 是访存密集，先比内存带宽（GB/s）与量化支持' },
+  { text: '别把 SD 卡当数据盘', sub: '连续写多路图像会掉帧并缩短寿命，采集盘用 NVMe / SSD' },
+  { text: '别忽略时钟', sub: '相机、IMU、关节各有本地时钟；没有硬件时间戳或 PPS 对齐，力控数据直接废' },
+  { text: '别用 MP4 转出来的伪时间戳', sub: 'frame_id / fps 是均匀假设，会抹平掉帧与抖动' },
+  { text: '别只录图像 topic', sub: '缺 /tf、/joint_states、/cmd_vel 就凑不出一个训练样本' },
+  { text: '别在没有散热余量时长采', sub: '过热降频会让帧率与时间戳一起漂' },
+];
+
+function DevBoardSection() {
+  const [activeBoard, setActiveBoard] = useState(null);
+  return (
+    <div className="mb-12">
+      <div className="mb-4">
+        <h2 className="text-lg font-bold text-gray-900 mb-1">🔌 开发板入门：先跑通，再选型</h2>
+        <p className="text-sm text-gray-500 leading-relaxed">
+          常见误区是把四块板当成四选一。实际一台机器人是四层协作：MCU 管实时、相机管感知、入门主控管编排、GPU 管推理。先用最便宜的板跑通「采集 → 录包 → 回放 → 导出」，再决定要不要加钱。点击卡片展开。
+        </p>
+      </div>
+
+      <div className="grid sm:grid-cols-2 gap-3 mb-6">
+        {DEV_BOARDS.map(d => (
+          <div key={d.id}
+            className="rounded-2xl border-2 overflow-hidden cursor-pointer transition-all"
+            style={{ borderColor: activeBoard === d.id ? d.color : d.color + '33' }}
+            onClick={() => setActiveBoard(activeBoard === d.id ? null : d.id)}>
+            <div className="flex items-center gap-3 p-4" style={{ background: activeBoard === d.id ? d.bgColor : 'white' }}>
+              <span className="text-2xl">{d.icon}</span>
+              <div className="flex-1 min-w-0">
+                <div className="font-bold text-gray-900 text-sm">{d.name}</div>
+                <div className="text-[11px] text-gray-500">{d.tagline}</div>
+              </div>
+              <span className="text-[11px] font-mono font-bold" style={{ color: d.color }}>{d.price}</span>
+              <span className="text-gray-400 text-xs">{activeBoard === d.id ? '▲' : '▼'}</span>
+            </div>
+            {activeBoard === d.id && (
+              <div className="px-4 pb-4 border-t" style={{ borderColor: d.color + '22' }}>
+                <div className="mt-3 space-y-1.5 text-[12px]">
+                  {[['职责', d.role], ['适合', d.fits], ['不适合', d.notFits]].map(([k, v]) => (
+                    <div key={k} className="flex gap-2">
+                      <span className="w-14 flex-shrink-0 text-gray-400">{k}</span>
+                      <span className="text-gray-700 flex-1">{v}</span>
+                    </div>
+                  ))}
+                </div>
+                <div className="mt-3 space-y-1">
+                  {d.picks.map((x, i) => (
+                    <div key={i} className="text-[12px] text-gray-600 flex gap-2">
+                      <span style={{ color: d.color }}>▸</span><span>{x}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
+        ))}
+      </div>
+
+      <div className="rounded-2xl border border-gray-100 p-5 mb-6">
+        <h3 className="text-base font-bold text-gray-900 mb-1">🧱 四层职责分工</h3>
+        <p className="text-[12px] text-gray-500 mb-3">选型问题是「这一层该由谁负责」，不是「买哪块最强的板」</p>
+        <div className="space-y-2">
+          {BOARD_LAYERS.map(r => (
+            <div key={r[0]} className="flex items-start gap-3 text-[12px] py-1.5 border-b border-gray-50 last:border-0">
+              <span className="w-16 flex-shrink-0 font-semibold text-gray-700">{r[0]}</span>
+              <span className="w-40 flex-shrink-0 text-gray-600">{r[1]}</span>
+              <span className="flex-1 text-gray-500">{r[2]}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div className="rounded-2xl border border-gray-100 p-5 mb-6 bg-gray-50">
+        <h3 className="text-base font-bold text-gray-900 mb-1">▶️ 第一课：一天跑通采集闭环</h3>
+        <p className="text-[12px] text-gray-500 mb-4">四步全部有可验收信号；任何一步没过，不要往下走</p>
+        <div className="space-y-4">
+          {FIRST_LESSON.map(s => (
+            <div key={s.n} className="rounded-xl border border-gray-200 bg-white p-4">
+              <div className="flex items-center gap-2 mb-1">
+                <span className="text-[11px] font-mono font-bold text-purple-600">{s.n}</span>
+                <span className="text-sm font-semibold text-gray-800">{s.title}</span>
+              </div>
+              <CodeBlock code={s.code} lang="bash" />
+              <p className="text-[11px] text-gray-500 mt-2">{s.note}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div className="grid sm:grid-cols-2 gap-6 mb-6">
+        <div className="rounded-2xl border border-gray-100 p-5">
+          <h3 className="text-base font-bold text-gray-900 mb-3">🚫 六个新手坑</h3>
+          <div className="space-y-0.5">
+            {BOARD_PITFALLS.map((x, i) => <CheckItem key={i} text={x.text} sub={x.sub} />)}
+          </div>
+        </div>
+        <div className="rounded-2xl border border-gray-100 p-5">
+          <h3 className="text-base font-bold text-gray-900 mb-3">📦 数据格式四层链路</h3>
+          <div className="space-y-2 text-[12px]">
+            {[
+              ['采集', '相机 MP4 / JPEG', '只有像素'],
+              ['录制', 'rosbag / MCAP', '加时间戳与多流，可回放'],
+              ['转换', 'parquet / LeRobot', '加随机访问，训练框架可读'],
+              ['训练', 'DataLoader', 'shuffle、按 episode 切片'],
+            ].map((r, i) => (
+              <div key={i} className="flex items-start gap-2 py-1.5 border-b border-gray-50 last:border-0">
+                <span className="w-12 flex-shrink-0 font-semibold text-gray-700">{r[0]}</span>
+                <span className="w-32 flex-shrink-0 font-mono text-[11px] text-purple-600">{r[1]}</span>
+                <span className="flex-1 text-gray-500">{r[2]}</span>
+              </div>
+            ))}
+          </div>
+          <p className="text-[11px] text-gray-500 mt-4 leading-relaxed">
+            照片本身仍是 JPEG，装在 <code className="font-mono">sensor_msgs/CompressedImage</code> 里；bag 给像素补上了「什么时候、在哪个坐标系、机器人正在做什么」。
+          </p>
+        </div>
+      </div>
+
+      <div className="rounded-xl bg-blue-50 border border-blue-100 px-4 py-3 text-[12px] text-gray-700 leading-relaxed">
+        第一块板不需要能跑 VLA，只需要能稳定录出带时间戳的一包数据。<strong>先把数据闭环跑通，再谈算力</strong>——因为具身训练真正的门槛是「有效数据」，不是开发板的 TOPS。
+      </div>
+    </div>
+  );
+}
+
 // ─── StepCard 组件 ────────────────────────────────────────────────────────────
 function StepCard({ step, isActive, onToggle }) {
   return (
@@ -1021,6 +1196,9 @@ export default function RobotGuidePage() {
           </div>
         </div>
 
+        {/* ─── 开发板入门 ─── */}
+        <DevBoardSection />
+
         {/* ─── 产品形态：一机四角色 ─── */}
         <CompanionSection />
 
@@ -1052,6 +1230,7 @@ export default function RobotGuidePage() {
           <h2 className="text-base font-bold text-gray-900 mb-3">📖 配套资源</h2>
           <div className="grid sm:grid-cols-2 gap-3">
             {[
+              { icon: '🔌', title: '开发板入门：先跑通再选型', desc: '四层分工、烧录到 ROS 2 第一课、rosbag 采集与避坑', href: '/articles/dev-board-starter-kit-2026-11' },
               { icon: '🏠', title: '一机四角色产品方案', desc: '陪伴 + 个人 Agent + 教育 + 秘书的完整判断与指标', href: '/articles/companion-agent-education-secretary-2026-11' },
               { icon: '⚙️', title: '硬件知识体系', desc: '通用接口·机器人·自动驾驶·无人机·材料', href: '/hardware/' },
               { icon: '🚗', title: 'VLA · 自动驾驶', desc: 'VLA 架构·数据管线·端侧推理', href: '/vla/' },
