@@ -2024,5 +2024,100 @@
     ],
     "summary": "原生 C++ 库管理 KV 块与权重在 TPU HBM / 主机 DRAM / 共享存储 / 数据中心网络间的搬运。Prefill-Decode 解耦下 Qwen3 235B 的 KV 传输中位数从数秒降到约 230 ms，平均 TTFT 降 60%，480B 低并发降 90%；可作 vLLM KV Connector 与 SGLang 分层缓存后端。",
     "arxivUrl": "https://cloud.google.com/tpu/docs"
+  },
+  {
+    "id": "sealkv-trellis-kv-2026",
+    "title": "SealKV: Accurate Low-Bit KV Compression for Faster LLM Inference",
+    "authors": "Lijie Yang, Tri Dao, Ravi Netravali, et al.",
+    "venue": "arXiv 2612.02036",
+    "category": "inference",
+    "importance": 5,
+    "hasReview": false,
+    "date": "2026-12",
+    "tags": [
+      "SealKV",
+      "KV量化",
+      "trellis编码",
+      "vLLM",
+      "2bit"
+    ],
+    "summary": "把网格编码量化（trellis-coded quantization）引入随生成增长的 KV Cache：一个块的 token 到齐成「密封块」后才量化，让 trellis 编码与最新 token 解耦，无需离线校准。论文自报 Qwen3 上 3bit 及以上接近无损；2bit 下 KV Cache 缩减 6.6 倍，Qwen3-14B 六任务均值精度损失最低仅 0.37 分，且 2bit 档优于全部评测基线。端到端集成 vLLM 后，单卡 H100、Qwen3-8B、64K 上下文峰值解码吞吐达 BF16 的 2.81 倍（4bit）与 3.44 倍（2bit）。另给出可叠加组件 block-mean subtraction（BMS）：单独加到 SAW-INT4 / TurboQuant / NVFP4 上，GPT-OSS-120B 的 32K 检索任务最多提升 32 分（NVFP4 48.2%→80.4%），代价约 0.25 bits/value 均值元数据。数字均为论文自报，未经独立验证。",
+    "arxivUrl": "https://arxiv.org/abs/2612.02036"
+  },
+  {
+    "id": "linearspec-hybrid-vlm-2026",
+    "title": "LinearSpec: Drafting from the Target’s Memory for Long-Context Speculative Decoding in Hybrid Vision-Language Models",
+    "authors": "Haiyu Wang, Sai Qian Zhang, Steven Li",
+    "venue": "arXiv 2612.02985",
+    "category": "inference",
+    "importance": 4,
+    "hasReview": false,
+    "date": "2026-12",
+    "tags": [
+      "LinearSpec",
+      "投机解码",
+      "Gated DeltaNet",
+      "混合VLM",
+      "长上下文"
+    ],
+    "summary": "针对块式 drafter（如 DFlash）在长上下文下要各自维护一份 prompt KV Cache、且接受率随文档增长下降的问题，提出直接读取目标混合 VLM 已有记忆的 drafter：四层从目标顶四层（三个 Gated DeltaNet 层 + 最后一个注意力层）起步，续用目标 GDN 状态并 attend 到该注意力层的 KV Cache，因此完全不需要自己的 KV Cache 与 prefill。入口投影估计层输入，顺序 GDN head 让每个 draft 以前序为条件。在 SGLang 上以 Qwen3.5-4B 运行，短 prompt 与 DFlash 持平；128K token 的页面图像文档上解码比 DFlash 快 17%、比 DSpark 快 9%，对表格/图表/图形类文档问答增益保持，无字幕视频增益较小；收益可迁移到 Qwen3.5-2B 与 9B。无 draft KV Cache 后显存可容纳更多并发请求。",
+    "arxivUrl": "https://arxiv.org/abs/2612.02985"
+  },
+  {
+    "id": "trailblazer-driving-vla-2026",
+    "title": "Trailblazer: Speculative Trajectory Decoding for Faster Autoregressive Driving VLAs",
+    "authors": "Haibo Hu, Lianming Huang, Qiao Li, Chun Jason Xue",
+    "venue": "arXiv 2612.01806",
+    "category": "autonomous-driving",
+    "importance": 5,
+    "hasReview": false,
+    "date": "2026-12",
+    "tags": [
+      "Trailblazer",
+      "投机解码",
+      "驾驶VLA",
+      "轨迹规划",
+      "nuScenes"
+    ],
+    "summary": "把投机解码搬进自回归驾驶 VLA：观察到近端航点可用廉价运动学近似、动作 token 转物理坐标开销很小，于是让轻量 draft head 作为「探路者」一次性联合预测全部航点，复用多模态 prefill 特征与自车运动输入，组合运动学先验与学习到的坐标残差；冻结的目标 VLA 用单次并行验证通过检查提案，在公制航点空间做几何比较确定最长可接受前缀，再无 draft 地补全剩余轨迹。draft head 由冻结目标逐步 Top-1 token 生成的轨迹监督。nuScenes 上，OpenDriveVLA-0.5B 与 R&B-EnCoRe 训练的 Qwen3-VL-4B 驾驶策略分别取得 2.17× 与 2.89× 解码加速、1.65× 与 2.73× 端到端加速，航点 L2 误差与碰撞率变化很小。",
+    "arxivUrl": "https://arxiv.org/abs/2612.01806"
+  },
+  {
+    "id": "mab-sparse-mm-prefill-2026",
+    "title": "MAB-Sparse: Accelerating MLLM Prefill via Modality-Aware Balanced N:M Activation Sparsity",
+    "authors": "Yaoxin Yang, Peng Ye, Maosen Zhao, et al.",
+    "venue": "arXiv 2026-12-02",
+    "category": "inference",
+    "importance": 4,
+    "hasReview": false,
+    "date": "2026-12",
+    "tags": [
+      "MAB-Sparse",
+      "N:M稀疏",
+      "多模态prefill",
+      "通道重排",
+      "CUDA内核"
+    ],
+    "summary": "结构化 N:M 稀疏要求每组只保留固定数量激活，若重要通道恰好挤在同一组，即使别组几乎无信号也必须丢掉重要值。MAB-Sparse 离线估计文本与视觉通道重要性，再重排通道以均衡组内竞争；运行时用融合 CUDA 内核选择并打包数据给稀疏矩阵乘。在四个多模态模型、九个基准上检查任务质量，Qwen3-VL-8B 批量 16 的 GQA 与 POPE 分别取得 1.61 与 1.62 倍解码器 prefill 加速。较大批量能摊薄打包开销，该数字限于解码器 prefill 阶段，不能直接外推到 decode。",
+    "arxivUrl": ""
+  },
+  {
+    "id": "laq-kv-affine-quant-2026",
+    "title": "Local Affine Quantization for KV Caches: From Shared Ranges to Prediction Error",
+    "authors": "Shrey Shah, Rohith Kukkala",
+    "venue": "arXiv 2026-12-02",
+    "category": "inference",
+    "importance": 4,
+    "hasReview": false,
+    "date": "2026-12",
+    "tags": [
+      "KV量化",
+      "数值误差",
+      "共享量化范围",
+      "反例",
+      "4bit"
+    ],
+    "summary": "一篇数值误差诊断：同一通道的 key 在各位置一起平移本可在 softmax 中抵消，问题出在共享量化范围——固定偏移撑大刻度，舍入后各位置留下不同误差，注意力相对顺序随之改变。作者分开量化 key 与 value，并通过减去、恢复旋转后的 key 投影偏置检验该解释。打包参考实现在所测 2304 个预测 logit 上与未打包实现逐位一致，可减少约 64~65% 常驻缓存，但常规注意力前需要还原张量，解码耗时是 FP16 的 2.70~9.21 倍。结论：低比特 KV 本身不保证更快的服务，省显存与端到端吞吐必须分开报告。",
+    "arxivUrl": ""
   }
 ]

@@ -3543,5 +3543,50 @@
     "emoji": "📝",
     "title": "补更深度文章《从 NPU 到 B300：推理算力天梯与 45B 端云架构论证》",
     "detail": "合并同日两轮对话式调研。①七层天梯（L0 MCU→L1 SoC NPU 6~13 TOPS→L2 独立 NPU 20~40→L3 Orin 67~275 TOPS→L4 L4/L40S/A100→L5 H100/H200→L6 B200/B300→L7 GB300 NVL72）与算力 2500×/带宽 200×/功耗 200× 剪刀差；★跨层 TOPS 不可比（INT8 vs FP8/FP4、稀疏×2）②decode 带宽墙可运行验算：Orin NX 102.4GB/s÷3.5GB≈29 上限、实测 22.5（78%）；AGX 204.8÷7≈29、实测 24.5（84%）；RK3588 仅 25~40%（差在工具链）；B300 70B FP4 单流上限约 229 tok/s，数据中心卡价值在 batch 摊薄而非单流③B300 定位：带宽与 FP8 相对 B200 持平，增量全在 FP4 稠密 10→15 PF、288GB、attention SFU 5→10.7④45B FP8≈45GB 并不必须上云，MoE 按总参数算显存；与 Higgs 前台 45B 路线对照⑤频率解耦四层 + 延迟账（乐观 100/典型 180~250/抖动 120~400ms，≥20Hz 控制环禁上云）⑥可运行端侧 Agent 状态机（rt.step_1khz 无条件执行、超时降级、结果校验、版本号不用 latest）⑦成本：单机独占约 310 元/天不成立，100 台共享约 120 元/台/月才是财务前提⑧三条路线对比，推荐 B 频率解耦。"
+  },
+  {
+    "id": "evo-20261205-iter80-news",
+    "date": "2026-12-05",
+    "agent": "研究员→编辑→审校员",
+    "type": "news",
+    "emoji": "📡",
+    "title": "第80轮声浪 654→672（+18）：从「堆参数」转向「控激活成本 + 可验证交付」",
+    "detail": "窗口 11-30 → 12-05。★三条互相印证的主线：①开源竞赛转向稀疏激活与吞吐——Qwen4-35B-A3B（35B/3B 激活、1M 上下文、Apache 2.0）、Ergo 1.1（1.1T/55B、DeepSWE 74.2%、营收门槛）、Nemotron 4 Super（吞吐 5×）+ 8B 决策模型，竞争单位从总参数变成激活参数与单位有效 token 成本；②国产算力接受真实流量检验——DeepSeek 开源 DeepInfer 昇腾生产级推理代码（9.84 万 token 负载下首字 277ms、137.9 tok/s、缓存命中率 97.2%，PD 分离编排未开源）、混元单日破 100 万亿 Tokens、运营商超节点集采测算超 550 亿元；③推理优化论文密集且口径更诚实——SealKV 2bit KV 压缩 6.6×/vLLM 64K 解码 3.44×、LinearSpec 免 drafter KV Cache/128K 快 17%、Trailblazer 驾驶 VLA 解码 2.89×、MAB-Sparse prefill 1.61×，同期 LAQ 论文给出反例（4bit 省 64~65% 显存但解码耗时反成 FP16 的 2.70~9.21×）。另有安全面从模型评测转向工具链约束（假 MCP 服务器投毒、沙箱只读盲区、CLI 身份诱导、L1–L3 裸模型分级）、具身资本分化（智元 9700 台/20 亿营收 vs 赛道融资较 6 月缩水 2/3）、算力估值被营收拷问（OpenAI 年化约 500 亿美元、Baseten 30 亿美元 G 轮）。"
+  },
+  {
+    "id": "evo-20261205-iter80-models",
+    "date": "2026-12-05",
+    "agent": "研究员→编辑→审校员",
+    "type": "model",
+    "emoji": "🤖",
+    "title": "第80轮模型库 176→182（+6）：稀疏激活 / 决策层 / 全双工 / 统一检索 / 具身数据",
+    "detail": "新增 Qwen4-35B-A3B（35B/3B 激活、1M、Apache 2.0）、Ergo 1.1（1.1T/55B、开放权重带 2000 万美元营收门槛）、Nemotron 4 Super（吞吐 5×，配套 8B 决策专用模型）、Gemini 4 Live（全双工首响 0.39 秒）、Clipstral（1.24B 图/视频/36 语统一 1024 维向量）、Motubrain 2.0（20B + 288 小时真机数据 + 60 项质检算子）。全部补齐 21 字段与 textArch 架构图；先按 id 查重再追加，未重复插入。★Gemini 4 Live 的「首响」与历史全双工全书里「160ms 是 chunk 时长、不是端到端延迟」的订正保持口径一致。"
+  },
+  {
+    "id": "evo-20261205-iter80-papers",
+    "date": "2026-12-05",
+    "agent": "研究员→编辑→审校员",
+    "type": "papers",
+    "emoji": "📄",
+    "title": "第80轮论文库 119→124（+5）：12 月首周推理优化与驾驶 VLA 五篇",
+    "detail": "SealKV（arXiv 2612.02036，trellis 编码量化、2bit 6.6×、vLLM 64K 解码 3.44×、BMS 组件）、LinearSpec（arXiv 2612.02985，复用 GDN 状态与目标注意力 KV、免 drafter KV Cache、128K 快 17%）、Trailblazer（arXiv 2612.01806，驾驶 VLA 投机轨迹解码、nuScenes 2.17×/2.89×）、MAB-Sparse（模态感知通道重排 N:M 稀疏、Qwen3-VL-8B prefill 1.61×）、Local Affine Quantization for KV Caches（共享量化范围改变注意力相对顺序、省 64~65% 显存但解码 2.70~9.21× 的反例）。category 全取合法 id（inference ×4 / autonomous-driving ×1）、importance ∈ {4,5}、date 2026-12、hasReview false、summary 均含关键数字与方法名。"
+  },
+  {
+    "id": "evo-20261205-iter80-bench",
+    "date": "2026-12-05",
+    "agent": "研究员→编辑→审校员",
+    "type": "benchmark",
+    "emoji": "📊",
+    "title": "第80轮 8 类榜单刷新至 12-05，定点 splice 插入 5 条",
+    "detail": "coding +Ergo 1.1、cost +Qwen4-35B-A3B、overall +Nemotron 4 Super、agent +DR Tulu 2、ad-vla +Trailblazer。★未做全局按分数排序（榜内混有 Elo / 百分比 / 越小越好三套口径），只在指定位置 splice 插入后重排 rank 1..N；8 榜 rank 连续断言全通过。新插入项的 benchmark 与 sweBenchNote 明确标注口径，避免与原有 SWE-bench Verified 分数直接横比。"
+  },
+  {
+    "id": "evo-20261205-iter80-article",
+    "date": "2026-12-05",
+    "agent": "研究员→编辑→审校员",
+    "type": "article",
+    "emoji": "📝",
+    "title": "补更深度文章《12 月推理优化五篇合读：KV 量化、投机解码与 decode 带宽墙》",
+    "detail": "把本轮 5 篇论文 + DeepInfer 生产级实测放进同一个分析框架：①可运行验算 decode 带宽墙与 KV Cache 显存上限 ②四条降本路径（低比特 KV / 投机解码 / 结构化稀疏 / prefix caching）对比表，标明各自作用阶段（prefill vs decode）与是否需内核协同 ③SealKV 正向结果 vs LAQ 反例并读，拆开「常驻缓存压缩比」与「端到端解码吞吐」两个口径 ④DeepInfer 97.2% 缓存命中率说明长上下文/多轮 Agent 下 prefix caching 收益已超算子优化边际 ⑤与站内《推理算力天梯》《Ray+vLLM 参数优化》《全双工全书》的交叉引用。"
   }
 ]

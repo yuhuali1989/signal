@@ -7038,5 +7038,243 @@
     "blogUrl": "https://www.ainew.work/",
     "paperUrl": "",
     "textArch": "┌─────────────────────────────────────┐\n│Gemini 4 Carbon                      │\n├─────────────────────────────────────┤\n│输入: 三维覆盖猜想                   │\n│  ↓                                  │\n│长程推理 + 构造搜索                  │\n│  ↓                                  │\n│上界 14 → 8                          │\n│  ↓                                  │\n│Lean 4 形式化                        │\n│  ↓                                  │\n│13725 行机器验证                     │\n└─────────────────────────────────────┘"
+  },
+  {
+    "id": "qwen4-35b-a3b",
+    "name": "Qwen4-35B-A3B",
+    "org": "阿里千问",
+    "type": "moe",
+    "params": "35B 总参 / 3B 激活",
+    "context": "1M",
+    "date": "2026-12-04",
+    "attention": "原生多模态 + 百万上下文 + 稀疏激活",
+    "description": "Qwen4 系列首款中小尺寸模型，Apache 2.0 开放权重。12 项核心基准中 10 项超过稠密模型 Qwen3.8-27B，量化版可在单张消费级/入门级专业显卡运行。",
+    "keyInnovation": "把百万上下文压进 3B 激活参数，竞争焦点从堆总参数转向控激活成本",
+    "highlights": [
+      "35B 总参 / 3B 激活",
+      "原生多模态",
+      "100 万 token 上下文",
+      "Apache 2.0 商用",
+      "单卡可跑量化版"
+    ],
+    "factSheet": {
+      "total_params": "35B",
+      "active_params": "3B",
+      "context": "1M",
+      "license": "Apache 2.0",
+      "modality": "文本/图像/视频"
+    },
+    "tags": [
+      "Qwen4",
+      "MoE",
+      "稀疏激活",
+      "长上下文",
+      "开源"
+    ],
+    "typeLabel": "MoE 稀疏",
+    "typeIcon": "🔀",
+    "category": "moe",
+    "open": true,
+    "status": "open",
+    "blogUrl": "https://www.ainew.work/",
+    "paperUrl": "",
+    "textArch": "┌─────────────────────────────────────┐\n│Qwen4-35B-A3B                        │\n├─────────────────────────────────────┤\n│输入: 文本/图像/视频                         │\n│  ↓                                  │\n│MoE 路由 (35B 总参)                      │\n│  ↓ 仅唤醒约 3B 专家                       │\n│原生多模态编码                              │\n│  ↓                                  │\n│1M 上下文 + KV Cache                    │\n│  ↓                                  │\n│单卡量化部署                               │\n└─────────────────────────────────────┘"
+  },
+  {
+    "id": "ergo-1-1",
+    "name": "Ergo 1.1",
+    "org": "Amazon",
+    "type": "moe",
+    "params": "1.1T 总参 / 55B 激活",
+    "context": "1M",
+    "date": "2026-12-02",
+    "attention": "主攻编码与智能体的开放权重 MoE",
+    "description": "亚马逊首个开放权重模型，re:Invent 发布，主攻软件工程与智能体工作流。DeepSWE 74.2%，Bedrock 定价每百万 token 输入 1 美元 / 输出 3 美元，vLLM 首日支持。",
+    "keyInnovation": "1.1T 总参压到 55B 激活，并以营收门槛（2000 万美元）划出开放权重的商业边界",
+    "highlights": [
+      "1.1T / 55B 激活",
+      "DeepSWE 74.2%",
+      "1M 上下文",
+      "2200 token/s",
+      "vLLM 首日支持"
+    ],
+    "factSheet": {
+      "total_params": "1.1T",
+      "active_params": "55B",
+      "deepswe": "74.2%",
+      "throughput": "2200 tok/s",
+      "license": "开放权重+营收门槛"
+    },
+    "tags": [
+      "Ergo",
+      "Amazon",
+      "开放权重",
+      "编码Agent",
+      "MoE"
+    ],
+    "typeLabel": "MoE 稀疏",
+    "typeIcon": "🔀",
+    "category": "moe",
+    "open": true,
+    "status": "open",
+    "blogUrl": "https://www.ainew.work/",
+    "paperUrl": "",
+    "textArch": "┌─────────────────────────────────────┐\n│Ergo 1.1                             │\n├─────────────────────────────────────┤\n│输入: 代码库 / 任务                         │\n│  ↓                                  │\n│MoE 路由 (1.1T 总参)                     │\n│  ↓ 激活 55B                           │\n│长程编码 Agent                           │\n│  ↓                                  │\n│Bedrock / vLLM 服务                    │\n│  ↓                                  │\n│2200 token/s                         │\n└─────────────────────────────────────┘"
+  },
+  {
+    "id": "nemotron-4-super",
+    "name": "Nemotron 4 Super",
+    "org": "NVIDIA",
+    "type": "reasoning",
+    "params": "未公开",
+    "context": "未公开",
+    "date": "2026-12-02",
+    "attention": "编程与长程智能体吞吐",
+    "description": "GTC 华盛顿官宣的旗舰开源模型系列，聚焦编程与长期运行的 AI 智能体任务，Super 版 token 吞吐最高达同类模型 5 倍；同期推出 8B 决策专用模型 Nemotron 3.5 Decision。",
+    "keyInnovation": "把「选工具 / 调模型 / 分配高成本算力」单独做成 8B 决策模型，编排能力下沉到模型层",
+    "highlights": [
+      "token 吞吐 5×",
+      "长程 Agent",
+      "旗舰开源",
+      "配套 8B 决策模型",
+      "2027 年初交付首款变体"
+    ],
+    "factSheet": {
+      "throughput": "5× vs 同类",
+      "focus": "coding / long-horizon agent",
+      "companion": "Nemotron 3.5 Decision 8B"
+    },
+    "tags": [
+      "Nemotron 4",
+      "NVIDIA",
+      "推理吞吐",
+      "决策模型",
+      "开源"
+    ],
+    "typeLabel": "推理模型",
+    "typeIcon": "🧠",
+    "category": "reasoning",
+    "open": true,
+    "status": "open",
+    "blogUrl": "https://www.ainew.work/",
+    "paperUrl": "",
+    "textArch": "┌─────────────────────────────────────┐\n│Nemotron 4 Super                     │\n├─────────────────────────────────────┤\n│输入: 长程编码任务                           │\n│  ↓                                  │\n│8B Decision 决策层                      │\n│  ↓ 选工具/调度/分算力                       │\n│Nemotron 4 Super                     │\n│  ↓                                  │\n│吞吐优先内核                               │\n│  ↓                                  │\n│5× token/s                           │\n└─────────────────────────────────────┘"
+  },
+  {
+    "id": "gemini-4-live",
+    "name": "Gemini 4 Live",
+    "org": "Google DeepMind",
+    "type": "multimodal",
+    "params": "未公开",
+    "context": "未公开",
+    "date": "2026-12-03",
+    "attention": "全双工实时交互首响延迟",
+    "description": "面向实时语音/视频交互的全双工模型，首响压到 0.39 秒。把「首响」作为独立指标公开，是继 chunk 时长之后更贴近用户体感的口径。",
+    "keyInnovation": "把端到端首响延迟作为一等指标，而非只报 chunk 时长或平均轮次统计",
+    "highlights": [
+      "首响 0.39 秒",
+      "全双工",
+      "实时音视频",
+      "用户体感口径"
+    ],
+    "factSheet": {
+      "first_response": "0.39 s",
+      "mode": "full-duplex"
+    },
+    "tags": [
+      "Gemini 4 Live",
+      "全双工",
+      "首响延迟",
+      "实时交互"
+    ],
+    "typeLabel": "全模态",
+    "typeIcon": "🌐",
+    "category": "multimodal",
+    "open": false,
+    "status": "closed",
+    "blogUrl": "https://www.ainew.work/",
+    "paperUrl": "",
+    "textArch": "┌─────────────────────────────────────┐\n│Gemini 4 Live                        │\n├─────────────────────────────────────┤\n│音频/视频流 (边说边听)                        │\n│  ↓                                  │\n│流式 tokenizer / chunk                 │\n│  ↓                                  │\n│因果流匹配 + 双工状态                         │\n│  ↓                                  │\n│首包生成                                 │\n│  ↓                                  │\n│首响 0.39 s                            │\n└─────────────────────────────────────┘"
+  },
+  {
+    "id": "clipstral-multimodal-embed",
+    "name": "Clipstral (Mistral Multimodal Embed)",
+    "org": "Mistral AI",
+    "type": "multimodal",
+    "params": "1.24B",
+    "context": "16 帧/段",
+    "date": "2026-12-02",
+    "attention": "图/视频/多语文本统一向量空间",
+    "description": "1.24B 参数、Apache 2.0，把图像、视频与 36 种语言文本映射进同一 1024 维向量空间。由 409M 视觉 ViT + 50M 时空编码器（每段 16 帧）+ 783M 文本塔组成。",
+    "keyInnovation": "4B 以内开放模型里检索最强：37 个基准统一测试，非英语 35 种语言几乎不掉点",
+    "highlights": [
+      "图像检索 R@1 80.2",
+      "视频检索 64.0",
+      "图像分类 79.2",
+      "XM3600 跨语 R@1 59.7",
+      "36 语言 / 1024 维"
+    ],
+    "factSheet": {
+      "params": "1.24B",
+      "dim": "1024",
+      "vit": "409M",
+      "temporal": "50M",
+      "text": "783M",
+      "license": "Apache 2.0"
+    },
+    "tags": [
+      "Clipstral",
+      "多模态检索",
+      "统一向量空间",
+      "CLIP",
+      "Apache 2.0"
+    ],
+    "typeLabel": "多模态",
+    "typeIcon": "🌐",
+    "category": "multimodal",
+    "open": true,
+    "status": "open",
+    "blogUrl": "https://www.ainew.work/",
+    "paperUrl": "",
+    "textArch": "┌─────────────────────────────────────┐\n│Clipstral                            │\n├─────────────────────────────────────┤\n│图像 / 视频(16帧) / 36语文本                 │\n│  ↓                                  │\n│ViT 409M + 时空 50M                    │\n│  ↓                                  │\n│文本塔 783M                             │\n│  ↓                                  │\n│对齐到 1024 维                           │\n│  ↓                                  │\n│统一内积检索                               │\n└─────────────────────────────────────┘"
+  },
+  {
+    "id": "motubrain-2",
+    "name": "Motubrain 2.0",
+    "org": "生数科技",
+    "type": "vla",
+    "params": "20B",
+    "context": "未公开",
+    "date": "2026-12-03",
+    "attention": "物理世界通用模型 + 全链路数据开放",
+    "description": "开源新一代物理世界通用模型系统，含 20B 主模型权重、推理与执行代码、首批 288 小时真机操作数据、60 项数据质检算子，并公开训练经验与失败实验记录。",
+    "keyInnovation": "开源单位从「权重」扩展到「真机数据 + 质检算子 + 失败记录」，给具身模型复现提供完整样本",
+    "highlights": [
+      "20B 主模型权重",
+      "288 小时真机数据",
+      "60 项质检算子",
+      "失败实验公开",
+      "推理与执行代码"
+    ],
+    "factSheet": {
+      "params": "20B",
+      "real_robot_hours": "288",
+      "qa_ops": "60"
+    },
+    "tags": [
+      "Motubrain 2.0",
+      "具身智能",
+      "真机数据",
+      "数据质检",
+      "开源"
+    ],
+    "typeLabel": "VLA + 世界模型",
+    "typeIcon": "🌍",
+    "category": "vla",
+    "open": true,
+    "status": "open",
+    "blogUrl": "https://www.ainew.work/",
+    "paperUrl": "",
+    "textArch": "┌─────────────────────────────────────┐\n│Motubrain 2.0                        │\n├─────────────────────────────────────┤\n│真机 288h + 60 项质检                     │\n│  ↓                                  │\n│多模态状态编码                              │\n│  ↓                                  │\n│20B 物理世界模型                           │\n│  ↓                                  │\n│动作 chunk 生成                          │\n│  ↓                                  │\n│执行代码 + 失败记录回灌                        │\n└─────────────────────────────────────┘"
   }
 ]

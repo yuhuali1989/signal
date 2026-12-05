@@ -1,11 +1,13 @@
 # Signal 数据 schema 与内容约定
 
-数据以 2026-10-06 快照为准。所有路径相对仓库根 `E:/workbuddy/signal/signal`。
+数据以 2026-12-05（第 80 轮）快照为准。所有路径相对仓库根 `E:/workbuddy/signal/signal`。各模块实时规模见 `SKILL.md` 的「关键数据文件」表（每轮更新）。
 
 ## 一、JSON 数据文件
 
 ### content/news/news-feed.json — AI 声浪（新闻）
-数组，按 `date` **正序**保存。
+数组，**新批次按 `date` 降序 `unshift` 到数组最前**（首页 `getNewsFeed().slice(0, 12)` 直接取前 12 条且 loader 不排序；append 到末尾会让新数据永远上不了首页）。
+
+> ⚠️ 历史遗留：数组尾部（约第 69 条之后）仍是早期按日期正序追加的旧数据，全量存在顺序「违例」属既有事实，**不要按日期全局重排**——重排会破坏历史批次与既有 rank。只要保证头部新批次降序、首页前 12 条落在本轮窗口即可。
 
 | 字段 | 说明 |
 |---|---|
@@ -112,8 +114,8 @@ date / context / attention / factSheet / tags / keyInnovation / highlights / des
 
 ### 书籍
 - 命名：`content/books/<slug>-book-chNN.md`（ch01 … chNN）
-- 惯例 **8 章**；每个章节文件各自带完整 frontmatter
-- 现有书籍（10 本）：
+- 惯例 **8 章**（现有大部头已扩到 12 / 15 章）；每个章节文件各自带完整 frontmatter
+- 现有规模：**36 部 / 318 个章节文件**；下表为早期 10 部代表性书目，非全量清单：
 
 | slug | 主题 |
 |---|---|
@@ -129,7 +131,7 @@ date / context / attention / factSheet / tags / keyInnovation / highlights / des
 | `vla-world-model-training-book` | VLA 世界模型训练 |
 
 ### 文章
-- `content/articles/*.md`（143 篇）
+- `content/articles/*.md`（154 篇，第 80 轮）
 
 ### frontmatter 模板（书籍章节）
 
