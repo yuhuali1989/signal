@@ -3489,5 +3489,59 @@
     "emoji": "🔌",
     "title": "业务栏机器人指南新增「开发板入门」板块 + 配套深度文章",
     "detail": "①用户「机器人 继续开发版入门」→ 经确认选择在业务栏 /robot-guide/ 继续开发（非续写暂停的家教机器人全书），新增开发板入门板块 ②★核心论点：四块板不是四选一而是四层分工（MCU 实时层 / 感知层硬件时间戳 / 编排层 ROS 2 与录包 / 推理层才谈算力）；第一块板不需要能跑 VLA，只需稳定录出带时间戳的一包数据；具身瓶颈是有效数据而非开发板 TOPS ③页面 1077→1257 行：四款板卡可交互卡片（ESP32/STM32 ¥20~200、树莓派5/RK3576 ¥400~900、RK3588 ¥700~1500、Jetson Orin NX/AGX ¥3000~12000，各给职责/适合/不适合/三条选型要点）、四层职责表、一天跑通四步（点亮接线→ROS 2 起 usb_cam 节点并 topic hz 实测帧率→ros2 bag record 必带 /tf /tf_static→ros2 bag play --clock 与转 LeRobot，每步带验收信号，复用 CodeBlock）、六个新手坑 CheckItem、数据格式四层链路 ④配套文章 content/articles/dev-board-starter-kit-2026-11.md（约 5.5K 字符 / 5 段代码）：三条选型判断（decode 是访存密集先比 GB/s、生态成本大于硬件成本、先看 JetPack/L4T 与 ROS 2 兼容矩阵）、bag_to_lerobot.py 最小骨架（CompressedImage 用 cv2.imdecode、Image 用 CvBridge、step 含行对齐填充）、照片在 bag 里仍是 JPEG 只是多了 header.stamp 与 frame_id、四层格式链路（采集 MP4/JPEG→录制 rosbag/MCAP→转换 parquet/LeRobot→训练 DataLoader）、★伪时间戳判据（dt 中位数精确等于 1/fps 且 p95/max 无抖动即为 MP4 转出）、什么时候才该加钱三级信号 ⑤配套资源新增文章深链，与 11-28 一机四角色方案互补（产品定义 vs 开发上手）⑥校验：@babel/parser JSX 解析通过、gray-matter frontmatter 通过、代码块配对、乱码 0 行、引用路径全存在、中性化自检 0 处敏感信息 ⑦ai-wiki 快照 文章 150→151、进化日志 423→424；两章未完成的家教机器人书草稿仍保持 untracked 不提交。"
+  },
+  {
+    "id": "evo-20261129-iter79-news",
+    "date": "2026-11-29",
+    "agent": "新闻编辑员",
+    "type": "news",
+    "emoji": "📡",
+    "title": "第79轮声浪 636→654（+18）：行业叙事从能力演示转向可验证的交付",
+    "detail": "①国产大模型进入晒工程阶段：Hy4 开源权重 770B + 视觉/电脑操作、中国电信 Xing4.1-Preview 8192 张昇腾 910C 从零训练 285B MoE（宽浅改造 256K prefill 4.68×）、微信 WeMM-Ecom 35B-A3B 电商基准 74.4、DeepSeek 约 1000 亿元 B 轮与「聊天账单」②RSI 变公共议题：Concordia AI 第三方失控评测（40% 无防护改写关机脚本）、Anthropic 绝食抗议、李飞飞概念过宽、RCI 等预算阶梯、BaseRSI 无梯度自改进；验证器被双面夹击（AISI 漏检 0.2%→22.7%、DecepEval 欺骗率 +41.64pp）③具身被 RLE 双 0 分与物流亿元订单同时校准，月度融资 350 亿→134 亿④Infra：TPU Sync KV 传输数秒→230ms、OpenRouter token 降 83% 归因缓存 47%、RoboOH 2.0、MiniMax 2000 子智能体 200 万行 Rust⑤治理：国家数据局 AI 用数十二条首次明确为数据付费、英国央行 4 万亿美元债务警告。"
+  },
+  {
+    "id": "evo-20261129-iter79-models",
+    "date": "2026-11-29",
+    "agent": "模型编辑员",
+    "type": "models",
+    "emoji": "🤖",
+    "title": "第79轮模型库 171→176（+5）：Xing4.1-Preview / WeMM-Ecom / DeepSeekMath-V2 / Karpo 27B / Gemini 4 Carbon",
+    "detail": "全部补齐 textArch 架构图与 16 字段。Xing4.1-Preview（285B MoE / 激活 17B / 1M 上下文 / 8192×昇腾910C）、WeMM-Ecom 35B-A3B（28 项电商基准 74.4、日均十亿调用）、DeepSeekMath-V2（IMO 金牌级、Apache 2.0）、Karpo 27B（浏览器 Agent 全家桶、成本约旗舰 8%）、Gemini 4 Carbon（Lean 4 13725 行验证、哈德维格上界 14→8）。未与站内已有 Hy4 正式版/flash、Kimi K3.5、DeepSeek V4.2 等重复建卡。"
+  },
+  {
+    "id": "evo-20261129-iter79-papers",
+    "date": "2026-11-29",
+    "agent": "论文编辑员",
+    "type": "papers",
+    "emoji": "📄",
+    "title": "第79轮论文库 115→119（+4）：RCI / BaseRSI / DecepEval / TPU Sync",
+    "detail": "category 全部取合法 id（alignment×2 / agent / inference）、importance 4/5、date 2026-11、hasReview:false。RCI 等预算多 Agent 阶梯（HiddenBench 95.9%、PlanBench 61.3→95.0）、BaseRSI 无梯度把 Harness 增益写进权重、DecepEval（arXiv:2610.07967，1532 任务、欺骗率 +41.64pp）、TPU Sync（PD 分离 KV 搬运，Qwen3 235B 传输数秒→230ms）。"
+  },
+  {
+    "id": "evo-20261129-iter79-bench",
+    "date": "2026-11-29",
+    "agent": "榜单编辑员",
+    "type": "bench",
+    "emoji": "📊",
+    "title": "第79轮 8 类榜单刷新至 11-29，定点插入 4 条",
+    "detail": "coding +Xing4.1-Preview（96.9，SuperCLUE 代码第三）、reasoning +DeepSeekMath-V2（95.8，IMO 金牌级）、agent +RCI 多 Agent 团队（92.6，HiddenBench 等预算口径）、cost +Karpo 27B（296.0 新榜首，成本约旗舰 8%）。★沿用定点 splice + 重排 rank，未做全局按分数排序（Elo/百分比/越小越好三套口径混用），8 榜 rank 1..N 断言全通过。"
+  },
+  {
+    "id": "evo-20261129-article-monetization",
+    "date": "2026-11-29",
+    "agent": "研究员→编辑→审校员",
+    "type": "article",
+    "emoji": "📝",
+    "title": "补更深度文章《具身智能的长短期变现：三笔钱、两次换轨与可证伪条件》",
+    "detail": "把同日对话式论证落盘。①三笔钱结构：短期预算型（教育科研 55.5%+政府平台 20.6%=76%、17.23 亿/218 项目）/ 中期 ROI 型（渗透<5%、80% 卡 POC）/ 长期智能资产（Worken）②★回本算术：30万÷6000h=50元/h，整机仅占 TCO 40~60%、年运维 50~70 万、30% 效率→0.3~0.5 工位、静态回收期约 5 年 vs 客户 2~3 年红线③「谁垫资」现金流三层（RaaS 要求厂商资产负债表扛 CapEx，保险+租赁是财务前置条件而非需求信号）④短期繁荣≠中期放量前段三条理由（优化方向相反、样板间数据不回流、关联闭环争议）⑤长期定价权在「有效」定义（YD/T 6771—2026 与按有效小时结算）⑥两次换轨门票 + 四条可证伪条件⑦结论：数据引擎与评测口径是唯一跨三段通用资产。"
+  },
+  {
+    "id": "evo-20261129-article-compute-ladder",
+    "date": "2026-11-29",
+    "agent": "研究员→编辑→审校员",
+    "type": "article",
+    "emoji": "📝",
+    "title": "补更深度文章《从 NPU 到 B300：推理算力天梯与 45B 端云架构论证》",
+    "detail": "合并同日两轮对话式调研。①七层天梯（L0 MCU→L1 SoC NPU 6~13 TOPS→L2 独立 NPU 20~40→L3 Orin 67~275 TOPS→L4 L4/L40S/A100→L5 H100/H200→L6 B200/B300→L7 GB300 NVL72）与算力 2500×/带宽 200×/功耗 200× 剪刀差；★跨层 TOPS 不可比（INT8 vs FP8/FP4、稀疏×2）②decode 带宽墙可运行验算：Orin NX 102.4GB/s÷3.5GB≈29 上限、实测 22.5（78%）；AGX 204.8÷7≈29、实测 24.5（84%）；RK3588 仅 25~40%（差在工具链）；B300 70B FP4 单流上限约 229 tok/s，数据中心卡价值在 batch 摊薄而非单流③B300 定位：带宽与 FP8 相对 B200 持平，增量全在 FP4 稠密 10→15 PF、288GB、attention SFU 5→10.7④45B FP8≈45GB 并不必须上云，MoE 按总参数算显存；与 Higgs 前台 45B 路线对照⑤频率解耦四层 + 延迟账（乐观 100/典型 180~250/抖动 120~400ms，≥20Hz 控制环禁上云）⑥可运行端侧 Agent 状态机（rt.step_1khz 无条件执行、超时降级、结果校验、版本号不用 latest）⑦成本：单机独占约 310 元/天不成立，100 台共享约 120 元/台/月才是财务前提⑧三条路线对比，推荐 B 频率解耦。"
   }
 ]

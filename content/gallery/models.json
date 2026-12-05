@@ -6845,5 +6845,198 @@
     "typeLabel": "闭源编码 Agent",
     "typeIcon": "💻",
     "textArch": "┌───────────────────────────────────┐\n│ SWE-2.1                           │\n├───────────────────────────────────┤\n│ SWE-2.1: 编码 Agent 三版本             │\n│ 输入: 代码仓库 / 任务描述                   │\n│   ↓                               │\n│ Kimi K3 基线 + RL                   │\n│   ↓                               │\n│ Terminal-Bench 4.1 → 50.0         │\n│   ↓                               │\n│ Lightning → Cerebras ~600 tok/s   │\n│   ↓                               │\n│ Cyber → Devin Security 限定         │\n└───────────────────────────────────┘"
+  },
+  {
+    "id": "xing4-1-preview",
+    "name": "Xing4.1-Preview",
+    "org": "中国电信",
+    "type": "moe",
+    "params": "285B MoE / 激活 17B",
+    "context": "1M token",
+    "date": "2026-11-29",
+    "attention": "宽浅改造适配国产芯片带宽",
+    "description": "8192 张昇腾 910C 从零训练的 285B MoE，公开 32 页技术报告与训练全程；主打代码与长程 Agent，SuperCLUE 11 月智能体、代码均列第三。",
+    "keyInnovation": "针对国产芯片「矩阵强、带宽弱」做宽浅改造，256K 预填充最高提速 4.68 倍",
+    "highlights": [
+      "8192 张昇腾 910C 从零训练",
+      "285B MoE / 激活 17B",
+      "1M token 上下文",
+      "256K prefill 提速 4.68×"
+    ],
+    "factSheet": {
+      "cluster": "8192 × Ascend 910C",
+      "params": "285B MoE / 17B active",
+      "context": "1M",
+      "prefill_speedup": "4.68x @256K",
+      "open": "true"
+    },
+    "tags": [
+      "昇腾910C",
+      "285B MoE",
+      "从零训练",
+      "国产算力",
+      "长程Agent"
+    ],
+    "typeLabel": "MoE 稀疏",
+    "typeIcon": "🔀",
+    "category": "moe",
+    "open": true,
+    "status": "open",
+    "blogUrl": "https://www.ainew.work/",
+    "paperUrl": "",
+    "textArch": "┌─────────────────────────────────────┐\n│Xing4.1-Preview                      │\n├─────────────────────────────────────┤\n│输入: 1M token 上下文                │\n│  ↓                                  │\n│285B MoE / 激活 17B                  │\n│  ↓                                  │\n│宽浅架构: 减层加宽                   │\n│  ↓                                  │\n│8192 × 昇腾910C 训练                 │\n│  ↓                                  │\n│256K prefill → 4.68×                 │\n└─────────────────────────────────────┘"
+  },
+  {
+    "id": "wemm-ecom-35b",
+    "name": "WeMM-Ecom 35B-A3B",
+    "org": "微信 AI",
+    "type": "multimodal",
+    "params": "35B / 激活 3B（0.8B~35B 五档）",
+    "context": "未公开",
+    "date": "2026-11-28",
+    "attention": "垂域电商多模态",
+    "description": "微信开源的电商多模态系列，专攻包装相似但 SKU 不同的商品区分；28 项电商基准中 35B-A3B 得 74.4 分领先数百 B 通用旗舰，日均调用十亿量级。",
+    "keyInnovation": "中等参数 + 垂域数据 + 工程打磨，打平数百 B 通用旗舰",
+    "highlights": [
+      "28 项电商基准 74.4 分",
+      "0.8B~35B 五款规格",
+      "日均调用十亿量级",
+      "权重与训练框架全开放"
+    ],
+    "factSheet": {
+      "sizes": "0.8B / 2B / 8B / 16B / 35B-A3B",
+      "benchmark": "74.4 / 28 ecom tasks",
+      "calls_per_day": "~1e9",
+      "open": "true"
+    },
+    "tags": [
+      "WeMM-Ecom",
+      "电商多模态",
+      "35B-A3B",
+      "垂域数据",
+      "开源"
+    ],
+    "typeLabel": "多模态",
+    "typeIcon": "🌐",
+    "category": "multimodal",
+    "open": true,
+    "status": "open",
+    "blogUrl": "https://www.ainew.work/",
+    "paperUrl": "",
+    "textArch": "┌─────────────────────────────────────┐\n│WeMM-Ecom 35B-A3B                    │\n├─────────────────────────────────────┤\n│输入: 商品图 + SKU 文本              │\n│  ↓                                  │\n│视觉编码器 + 文本塔                  │\n│  ↓                                  │\n│35B MoE / 激活 3B                    │\n│  ↓                                  │\n│垂域电商数据微调                     │\n│  ↓                                  │\n│28 项基准 → 74.4                     │\n└─────────────────────────────────────┘"
+  },
+  {
+    "id": "deepseekmath-v2",
+    "name": "DeepSeekMath-V2",
+    "org": "DeepSeek",
+    "type": "reasoning",
+    "params": "未公开",
+    "context": "未公开",
+    "date": "2026-11-29",
+    "attention": "IMO 金牌级数学证明",
+    "description": "DeepSeek 开源的首个 IMO 金牌级数学模型，Apache 2.0 许可；把形式化证明与自验证引入数学推理。",
+    "keyInnovation": "开源首个 IMO 金牌级数学模型，Apache 2.0",
+    "highlights": [
+      "IMO 金牌级数学证明",
+      "Apache 2.0 开源",
+      "自验证推理链"
+    ],
+    "factSheet": {
+      "license": "Apache 2.0",
+      "level": "IMO gold",
+      "domain": "math proof"
+    },
+    "tags": [
+      "DeepSeekMath-V2",
+      "IMO",
+      "数学证明",
+      "开源",
+      "Apache 2.0"
+    ],
+    "typeLabel": "推理模型",
+    "typeIcon": "🧠",
+    "category": "reasoning",
+    "open": true,
+    "status": "open",
+    "blogUrl": "https://www.ainew.work/",
+    "paperUrl": "",
+    "textArch": "┌─────────────────────────────────────┐\n│DeepSeekMath-V2                      │\n├─────────────────────────────────────┤\n│输入: 数学命题                       │\n│  ↓                                  │\n│证明生成 + 自验证                    │\n│  ↓                                  │\n│形式化检查回路                       │\n│  ↓                                  │\n│IMO 金牌级水平                       │\n│  ↓                                  │\n│Apache 2.0 开源                      │\n└─────────────────────────────────────┘"
+  },
+  {
+    "id": "karpo-27b",
+    "name": "Karpo 27B",
+    "org": "开源社区",
+    "type": "small",
+    "params": "27B",
+    "context": "未公开",
+    "date": "2026-11-29",
+    "attention": "快思考浏览器 Agent",
+    "description": "开源「快思考」浏览器 Agent 全家桶：框架 + 27B 模型权重（Apache 2.0）+ 评测集，成本约为同类旗舰的 8%。",
+    "keyInnovation": "把浏览器 Agent 做成框架 + 权重 + 评测集一体开源，成本约旗舰 8%",
+    "highlights": [
+      "27B 权重 Apache 2.0",
+      "成本约旗舰 8%",
+      "框架与评测集同开",
+      "快思考低延迟路线"
+    ],
+    "factSheet": {
+      "params": "27B",
+      "license": "Apache 2.0",
+      "cost_ratio": "~8% of flagship",
+      "bundle": "framework+weights+eval"
+    },
+    "tags": [
+      "Karpo",
+      "浏览器Agent",
+      "27B",
+      "低成本",
+      "开源全家桶"
+    ],
+    "typeLabel": "小模型",
+    "typeIcon": "🔬",
+    "category": "small",
+    "open": true,
+    "status": "open",
+    "blogUrl": "https://www.ainew.work/",
+    "paperUrl": "",
+    "textArch": "┌─────────────────────────────────────┐\n│Karpo 27B                            │\n├─────────────────────────────────────┤\n│输入: 网页 + 用户指令                │\n│  ↓                                  │\n│快思考动作规划                       │\n│  ↓                                  │\n│27B 本地权重推理                     │\n│  ↓                                  │\n│浏览器工具调用                       │\n│  ↓                                  │\n│成本 ≈ 旗舰 8%                       │\n└─────────────────────────────────────┘"
+  },
+  {
+    "id": "gemini-4-carbon",
+    "name": "Gemini 4 Carbon",
+    "org": "Google DeepMind",
+    "type": "moe",
+    "params": "未公开",
+    "context": "未公开",
+    "date": "2026-11-29",
+    "attention": "形式化数学与长程推理",
+    "description": "解开 70 年几何悬案：三维哈德维格覆盖猜想上界从 14 降到 8，由 Lean 4 自动生成 13725 行形式化验证。",
+    "keyInnovation": "AI 首次在纯数学开放问题上给出可机器验证的实质改进",
+    "highlights": [
+      "哈德维格覆盖猜想上界 14→8",
+      "Lean 4 生成 13725 行验证",
+      "70 年悬案",
+      "机器可验证"
+    ],
+    "factSheet": {
+      "result": "Hadwiger 3D bound 14→8",
+      "proof_lines": "13725",
+      "verifier": "Lean 4"
+    },
+    "tags": [
+      "Gemini 4 Carbon",
+      "形式化数学",
+      "Lean 4",
+      "哈德维格猜想",
+      "可验证"
+    ],
+    "typeLabel": "MoE 稀疏",
+    "typeIcon": "🔀",
+    "category": "moe",
+    "open": false,
+    "status": "closed",
+    "blogUrl": "https://www.ainew.work/",
+    "paperUrl": "",
+    "textArch": "┌─────────────────────────────────────┐\n│Gemini 4 Carbon                      │\n├─────────────────────────────────────┤\n│输入: 三维覆盖猜想                   │\n│  ↓                                  │\n│长程推理 + 构造搜索                  │\n│  ↓                                  │\n│上界 14 → 8                          │\n│  ↓                                  │\n│Lean 4 形式化                        │\n│  ↓                                  │\n│13725 行机器验证                     │\n└─────────────────────────────────────┘"
   }
 ]

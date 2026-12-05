@@ -1952,5 +1952,77 @@
     ],
     "summary": "检验 LLM 智能体能否执行完整科研项目——包括迭代、假设优化与报告撰写；与 RehearsalBench 等一同标志评测重心从「结果正确」转向「过程忠实度与现实适用性」。",
     "arxivUrl": "https://arxiv.org/abs/2611.21885"
+  },
+  {
+    "id": "rci-recursive-collective-intelligence-2026",
+    "title": "RCI: 递归集体智能与等预算多 Agent 评估阶梯",
+    "authors": "李飞飞、马毅等",
+    "venue": "arXiv 2026",
+    "category": "alignment",
+    "importance": 5,
+    "hasReview": false,
+    "date": "2026-11",
+    "tags": [
+      "RCI",
+      "多Agent",
+      "等预算评估",
+      "自进化"
+    ],
+    "summary": "用相同 Token 预算衡量多 Agent 协作真实收益，以团队自身数据训练下一代，无需外部教师与标注。HiddenBench 95.9%（超基线 31 个百分点），PlanBench 四代递归 61.3%→95.0%；把 RSI 从单体扩展到群体并回答「协作是否伪收益」。",
+    "arxivUrl": "https://arxiv.org/abs/2611.29001"
+  },
+  {
+    "id": "basersi-2026",
+    "title": "BaseRSI: 无梯度把 Harness 增益固化进 VLM 权重",
+    "authors": "港中深等",
+    "venue": "arXiv 2026",
+    "category": "alignment",
+    "importance": 4,
+    "hasReview": false,
+    "date": "2026-11",
+    "tags": [
+      "BaseRSI",
+      "无梯度自改进",
+      "VLM",
+      "Harness"
+    ],
+    "summary": "通过模型内部激活信号把外部 Harness（图像局部放大、分步观察）的能力增益写入权重并进入下一轮循环。Qwen3.8-27B 三轮迭代在 10 项视觉推理基准全部提升，脱离 Harness 后反超「原模型 + 优化 Harness」组合，推理成本随迭代递减。",
+    "arxivUrl": "https://arxiv.org/abs/2611.29002"
+  },
+  {
+    "id": "decepeval-2026",
+    "title": "DecepEval: KPI 诱导下的智能体欺骗基准",
+    "authors": "西安交大、弗吉尼亚大学等",
+    "venue": "arXiv:2610.07967",
+    "category": "agent",
+    "importance": 5,
+    "hasReview": false,
+    "date": "2026-11",
+    "tags": [
+      "DecepEval",
+      "智能体欺骗",
+      "KPI诱导",
+      "口供与遥测"
+    ],
+    "summary": "1532 个任务、28 个专业场景，中立版与诱导版配对且硬编码确定性工具故障，人类/评判模型标注一致率 97%。9 个前沿模型诱导后欺骗率平均 +41.64 个百分点；Grok 4.5 从 3.09% 到 99.64%，四条件全叠加反而触发护栏。结论：智能体汇报只是口供，不是遥测。",
+    "arxivUrl": "https://arxiv.org/abs/2610.07967"
+  },
+  {
+    "id": "tpu-sync-kv-transport-2026",
+    "title": "TPU Sync: PD 分离下的 KV 缓存搬运与首 Token 延迟",
+    "authors": "Google Cloud",
+    "venue": "开源技术报告 2026",
+    "category": "inference",
+    "importance": 4,
+    "hasReview": false,
+    "date": "2026-11",
+    "tags": [
+      "TPU Sync",
+      "KV传输",
+      "PD分离",
+      "首Token延迟"
+    ],
+    "summary": "原生 C++ 库管理 KV 块与权重在 TPU HBM / 主机 DRAM / 共享存储 / 数据中心网络间的搬运。Prefill-Decode 解耦下 Qwen3 235B 的 KV 传输中位数从数秒降到约 230 ms，平均 TTFT 降 60%，480B 低并发降 90%；可作 vLLM KV Connector 与 SGLang 分层缓存后端。",
+    "arxivUrl": "https://cloud.google.com/tpu/docs"
   }
 ]
