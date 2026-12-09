@@ -1,12 +1,12 @@
 [
   {
     "id": "coding-2026q3",
-    "title": "编码能力大模型排行榜（2026-12-05 更新）",
+    "title": "编码能力大模型排行榜（2026-12-09 更新）",
     "description": "基于 SWE-bench Pro / Terminal-Bench / DeepSWE 的综合编码能力评测",
     "category": "coding",
     "categoryName": "编码能力",
     "categoryIcon": "💻",
-    "date": "2026-12-05",
+    "date": "2026-12-09",
     "models": [
       {
         "name": "GPT-6",
@@ -90,7 +90,16 @@
         "rank": 9
       },
       {
-        "rank": 10,
+        "name": "InfiX-V1",
+        "provider": "InfiX",
+        "score": 92,
+        "change": "🆕",
+        "benchmark": "SWE-bench Verified",
+        "sweBenchNote": "自报 92.00 · 209B/14B 激活 · PACE+InfiGrow · 与榜内分数同为 SWE-bench Verified 口径",
+        "rank": 10
+      },
+      {
+        "rank": 11,
         "name": "GPT-6 Astra",
         "provider": "OpenAI",
         "score": 68,
@@ -99,7 +108,7 @@
         "sweBenchNote": "100万上下文 · $10/$50 每M token"
       },
       {
-        "rank": 11,
+        "rank": 12,
         "name": "DeepSeek-V4-Pro-0813",
         "provider": "DeepSeek",
         "score": 96.4,
@@ -108,7 +117,7 @@
         "sweBenchNote": "开源模型首次登顶SWE-bench Verified"
       },
       {
-        "rank": 12,
+        "rank": 13,
         "name": "Claude Opus 5",
         "provider": "Anthropic",
         "score": 96,
@@ -117,7 +126,7 @@
         "sweBenchNote": "SWE-bench Verified"
       },
       {
-        "rank": 13,
+        "rank": 14,
         "name": "GLM-5.3-Ultra",
         "provider": "智谱",
         "score": 95.8,
@@ -126,7 +135,7 @@
         "sweBenchNote": "混合注意力架构编码榜第二"
       },
       {
-        "rank": 14,
+        "rank": 15,
         "name": "Grok 4.6",
         "provider": "xAI",
         "score": 95.6,
@@ -135,7 +144,7 @@
         "sweBenchNote": "SWE-bench Verified"
       },
       {
-        "rank": 15,
+        "rank": 16,
         "name": "Claude Mythos 5",
         "provider": "Anthropic",
         "score": 95.5,
@@ -150,10 +159,10 @@
         "change": "🆕",
         "benchmark": "Terminal-Bench 4.1",
         "sweBenchNote": "Kimi K3 + RL · 自报 50.0 · Lightning ~600 tok/s",
-        "rank": 16
+        "rank": 17
       },
       {
-        "rank": 17,
+        "rank": 18,
         "name": "Kimi K3",
         "provider": "月之暗面",
         "score": 93.4,
@@ -162,7 +171,7 @@
         "sweBenchNote": "开源第二"
       },
       {
-        "rank": 18,
+        "rank": 19,
         "name": "DeepSeek-V4-Flash-0731",
         "provider": "DeepSeek",
         "score": 88.8,
@@ -171,7 +180,7 @@
         "sweBenchNote": "性价比之王"
       },
       {
-        "rank": 19,
+        "rank": 20,
         "name": "Grok 4.5",
         "provider": "xAI",
         "score": 86.6,
@@ -183,12 +192,12 @@
   },
   {
     "id": "reasoning-2026q3",
-    "title": "推理能力大模型排行榜（2026-12-05 更新）",
+    "title": "推理能力大模型排行榜（2026-12-09 更新）",
     "description": "基于 GPQA Diamond / AIME / HLE 的综合推理能力评测",
     "category": "reasoning",
     "categoryName": "推理能力",
     "categoryIcon": "🧠",
-    "date": "2026-12-05",
+    "date": "2026-12-09",
     "models": [
       {
         "name": "GPT-6",
@@ -312,12 +321,12 @@
   },
   {
     "id": "overall-2026q3",
-    "title": "综合智能大模型排行榜（2026-12-05 更新）",
+    "title": "综合智能大模型排行榜（2026-12-09 更新）",
     "description": "基于 Artificial Analysis Intelligence Index v4.1 的综合评测，独立第三方标准化运行",
     "category": "overall",
     "categoryName": "综合智能",
     "categoryIcon": "🏆",
-    "date": "2026-12-05",
+    "date": "2026-12-09",
     "models": [
       {
         "name": "GPT-6",
@@ -361,7 +370,7 @@
         "score": 71.9,
         "change": "🆕",
         "benchmark": "AA Intelligence Index 61",
-        "sweBenchNote": " Agent 编排 Hydrogen 子智能体 · 成本 -17%",
+        "sweBenchNote": " Agent 编排 Hydrogen 子智能体 · 成本 -17% | 12-09 补口径: AA 智能指数 61 全球第三 / Vals 70.9%（与榜内综合分不同口径，勿横比）；保留原 score 不覆盖",
         "rank": 5
       },
       {
@@ -487,12 +496,12 @@
   },
   {
     "id": "agent-2026q3",
-    "title": "Agent能力大模型排行榜（2026-12-05 更新）",
+    "title": "Agent能力大模型排行榜（2026-12-09 更新）",
     "description": "基于 Terminal-Bench / DeepSWE / Agents' Last Exam / AutomationBench 的综合Agent能力评测",
     "category": "agent",
     "categoryName": "Agent能力",
     "categoryIcon": "🤖",
-    "date": "2026-12-05",
+    "date": "2026-12-09",
     "models": [
       {
         "name": "GPT-6",
@@ -549,16 +558,25 @@
         "rank": 6
       },
       {
+        "name": "Meta ASEA",
+        "provider": "Meta",
+        "score": 92.5,
+        "change": "🆕",
+        "benchmark": "集群编排效率（自报）",
+        "sweBenchNote": "广告推理集群容量效率目标贡献约 2/3 · 与榜内 Agent 能力分口径不同，勿直接横比",
+        "rank": 7
+      },
+      {
         "name": "Gemini 4 Ultra Preview",
         "provider": "Google DeepMind",
         "score": 93.2,
         "change": "🆕",
         "benchmark": "AgentBench-Pro",
         "sweBenchNote": "工具编排子项 96.4 登顶",
-        "rank": 7
+        "rank": 8
       },
       {
-        "rank": 8,
+        "rank": 9,
         "name": "GLM-5.5",
         "provider": "智谱",
         "score": 93,
@@ -573,7 +591,7 @@
         "change": "🆕",
         "benchmark": "AgentBench-Pro",
         "sweBenchNote": "72h 存活 79% · 自检奖励",
-        "rank": 9
+        "rank": 10
       },
       {
         "name": "GLM-5.4",
@@ -582,10 +600,10 @@
         "change": "🆕",
         "benchmark": "τ-bench",
         "sweBenchNote": "开源工具调用第一 · 512K上下文",
-        "rank": 10
+        "rank": 11
       },
       {
-        "rank": 11,
+        "rank": 12,
         "name": "GPT-6 Astra",
         "provider": "OpenAI",
         "score": 68,
@@ -594,7 +612,7 @@
         "sweBenchNote": "100万上下文 · $10/$50 每M token"
       },
       {
-        "rank": 12,
+        "rank": 13,
         "name": "GLM 5.2",
         "provider": "智谱",
         "score": 99.1,
@@ -602,7 +620,7 @@
         "benchmark": "Tau²-Bench"
       },
       {
-        "rank": 13,
+        "rank": 14,
         "name": "Qwen-UI-Agent",
         "provider": "阿里",
         "score": 92.2,
@@ -611,7 +629,7 @@
         "sweBenchNote": "真机GUI基准, 超GPT/Claude"
       },
       {
-        "rank": 14,
+        "rank": 15,
         "name": "GLM-5.3-Ultra",
         "provider": "智谱",
         "score": 89.4,
@@ -620,7 +638,7 @@
         "sweBenchNote": "τ-bench 89.4 进入前三"
       },
       {
-        "rank": 15,
+        "rank": 16,
         "name": "GLM-5.3-Flash",
         "provider": "智谱",
         "score": 87.4,
@@ -629,7 +647,7 @@
         "sweBenchNote": "超GLM-5.2(85.0)与Opus 4.8(84.3)"
       },
       {
-        "rank": 16,
+        "rank": 17,
         "name": "GLM-5.3",
         "provider": "智谱",
         "score": 84.5,
@@ -637,7 +655,7 @@
         "benchmark": "CyberGym"
       },
       {
-        "rank": 17,
+        "rank": 18,
         "name": "MiniMax M3",
         "provider": "MiniMax",
         "score": 82.9,
@@ -645,7 +663,7 @@
         "benchmark": "IFBench"
       },
       {
-        "rank": 18,
+        "rank": 19,
         "name": "Claude Fable 5",
         "provider": "Anthropic",
         "score": 80,
@@ -653,7 +671,7 @@
         "benchmark": "SWE-Bench Pro"
       },
       {
-        "rank": 19,
+        "rank": 20,
         "name": "Qwen3.8 Max",
         "provider": "阿里",
         "score": 67.7,
@@ -664,12 +682,12 @@
   },
   {
     "id": "cost-2026q3",
-    "title": "性价比大模型排行榜（2026-12-05 更新）",
+    "title": "性价比大模型排行榜（2026-12-09 更新）",
     "description": "AA Intelligence Index ÷ 混合价格（3:1 输入:输出加权），数值越高性价比越好",
     "category": "cost",
     "categoryName": "性价比",
     "categoryIcon": "💰",
-    "date": "2026-12-05",
+    "date": "2026-12-09",
     "models": [
       {
         "name": "Karpo 27B",
@@ -690,16 +708,25 @@
         "rank": 2
       },
       {
+        "name": "MiniMax M4",
+        "provider": "MiniMax",
+        "score": 290,
+        "change": "🆕",
+        "benchmark": "Cost-Performance Index",
+        "sweBenchNote": "CPI 量级分 · AA 口径单任务成本 1.74 美元（方向相反，仅作参考勿当 score）· SSD KV 卸载",
+        "rank": 3
+      },
+      {
         "name": "DeepSeek V4.2",
         "provider": "DeepSeek",
         "score": 292,
         "change": "🆕",
         "benchmark": "Cost-Performance Index",
         "sweBenchNote": "API 再降 20% · 权重 MIT 开源",
-        "rank": 3
+        "rank": 4
       },
       {
-        "rank": 4,
+        "rank": 5,
         "name": "GLM-5.5",
         "provider": "智谱",
         "score": 285.6,
@@ -714,7 +741,7 @@
         "change": "🆕",
         "benchmark": "¥0.5/¥2 每百万 token",
         "sweBenchNote": "224B/12B 激活 · 缓存命中 ¥0.02 · 单任务成本 1/20",
-        "rank": 5
+        "rank": 6
       },
       {
         "name": "MiniMax M3.5",
@@ -723,7 +750,7 @@
         "change": "🆕",
         "benchmark": "Cost-Performance Index",
         "sweBenchNote": "价格再降 34% · 1M 按命中计费",
-        "rank": 6
+        "rank": 7
       },
       {
         "name": "Muse Ember",
@@ -732,7 +759,7 @@
         "change": "🆕",
         "benchmark": "$0.10/$0.50 每百万 token",
         "sweBenchNote": "短输入低价 · 与旗舰 Fable 5.2 差 80 倍",
-        "rank": 7
+        "rank": 8
       },
       {
         "name": "GLM-5.4",
@@ -741,10 +768,10 @@
         "change": "🆕",
         "benchmark": "AA/混合$",
         "sweBenchNote": "$1.2/$5 每M token · 开源权重",
-        "rank": 8
+        "rank": 9
       },
       {
-        "rank": 9,
+        "rank": 10,
         "name": "DeepSeek V4 Flash",
         "provider": "DeepSeek",
         "score": 240.6,
@@ -752,7 +779,7 @@
         "benchmark": "AA/混合$"
       },
       {
-        "rank": 10,
+        "rank": 11,
         "name": "GPT-5.6 Luna",
         "provider": "OpenAI",
         "score": 116.2,
@@ -760,7 +787,7 @@
         "benchmark": "AA/混合$"
       },
       {
-        "rank": 11,
+        "rank": 12,
         "name": "MiniMax M3",
         "provider": "MiniMax",
         "score": 86.5,
@@ -768,7 +795,7 @@
         "benchmark": "AA/混合$"
       },
       {
-        "rank": 12,
+        "rank": 13,
         "name": "GPT-5.4 nano",
         "provider": "OpenAI",
         "score": 85.8,
@@ -776,7 +803,7 @@
         "benchmark": "AA/混合$"
       },
       {
-        "rank": 13,
+        "rank": 14,
         "name": "DeepSeek V4 Pro 0813",
         "provider": "DeepSeek",
         "score": 83.3,
@@ -784,7 +811,7 @@
         "benchmark": "AA/混合$"
       },
       {
-        "rank": 14,
+        "rank": 15,
         "name": "Gemini 3.7 Flash",
         "provider": "Google",
         "score": 74.7,
@@ -792,7 +819,7 @@
         "benchmark": "AA/混合$"
       },
       {
-        "rank": 15,
+        "rank": 16,
         "name": "Qwen3.8-Max",
         "provider": "阿里",
         "score": 72.6,
@@ -800,7 +827,7 @@
         "benchmark": "AA/混合$"
       },
       {
-        "rank": 16,
+        "rank": 17,
         "name": "Kimi K3",
         "provider": "月之暗面",
         "score": 66.3,
@@ -808,7 +835,7 @@
         "benchmark": "AA/混合$"
       },
       {
-        "rank": 17,
+        "rank": 18,
         "name": "Grok 4.6",
         "provider": "xAI",
         "score": 30.5,
@@ -819,12 +846,12 @@
   },
   {
     "id": "ad-vla-2026q2",
-    "title": "自动驾驶 VLA 排行榜（2026-12-05 更新）",
+    "title": "自动驾驶 VLA 排行榜（2026-12-09 更新）",
     "description": "基于 nuScenes 规划 L2↓ / 碰撞率↓ / 干预频次↓ 综合评测，含云端-车端双系统方案",
     "category": "autonomous-driving",
     "categoryName": "自动驾驶 VLA",
     "categoryIcon": "🚗",
-    "date": "2026-12-05",
+    "date": "2026-12-09",
     "models": [
       {
         "rank": 1,
@@ -938,12 +965,12 @@
   },
   {
     "id": "video-gen-2026q2",
-    "title": "视频生成模型排行榜（2026-12-05 更新）",
+    "title": "视频生成模型排行榜（2026-12-09 更新）",
     "description": "基于 VBench-2.0 综合分评测，含开源/闭源混合对比与单位成本生成速度",
     "category": "video",
     "categoryName": "视频生成",
     "categoryIcon": "🎬",
-    "date": "2026-12-05",
+    "date": "2026-12-09",
     "models": [
       {
         "name": "Wan2.6",
@@ -1039,12 +1066,12 @@
   },
   {
     "id": "3d-gen-2026q2",
-    "title": "3D 生成模型排行榜（2026-12-05 更新）",
+    "title": "3D 生成模型排行榜（2026-12-09 更新）",
     "description": "基于 CMMD↓ / FID_CLIP↓ / CLIP-score↑ 综合评测（GSO + Objaverse 测试集）",
     "category": "3d",
     "categoryName": "3D 生成",
     "categoryIcon": "🧊",
-    "date": "2026-12-05",
+    "date": "2026-12-09",
     "models": [
       {
         "rank": 1,

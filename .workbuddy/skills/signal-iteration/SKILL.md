@@ -21,14 +21,14 @@ signal 是一个 Next.js 的 AI 知识与资讯站点（AI Wiki）。本 skill �
 - **★Bash 沙箱 HOME ≠ 真实 HOME**：沙箱内 HOME 被设为 `/c/ProgramData/WorkBuddy/users/17a0f284`，所以在沙箱里查 `~/.ssh` 看不到真实私钥。真实私钥在 `C:\Users\于华丽\.ssh\id_ed25519`（ED25519，无 passphrase）。推送必须绕过沙箱并显式加载该私钥。
 - 关键数据文件（相对仓库根）：
 
-| 文件 | 用途 | 规模（2026-12-05 · 第 80 轮） |
+| 文件 | 用途 | 规模（2026-12-09 · 第 81 轮） |
 |---|---|---|
-| `content/news/news-feed.json` | AI 声浪（新闻） | 672（12 个标准中文类目） |
-| `content/gallery/models.json` | 模型库 | 182（textArch 全覆盖） |
-| `content/papers/papers-index.json` | **论文库** | 124（68 已解读，md 69 篇） |
+| `content/news/news-feed.json` | AI 声浪（新闻） | 691（12 个标准中文类目） |
+| `content/gallery/models.json` | 模型库 | 187（textArch 全覆盖） |
+| `content/papers/papers-index.json` | **论文库** | 129（68 已解读，md 69 篇） |
 | `content/papers/categories.json` | 论文分类（arch / alignment / inference / data / autonomous-driving / agent / hf-picks） | 7 |
-| `content/benchmarks/benchmarks.json` | 8 类排行榜 | 8 榜（刷新至 12-05） |
-| `content/evolution-log.json` | 进化日志 | 435 |
+| `content/benchmarks/benchmarks.json` | 8 类排行榜 | 8 榜（刷新至 12-09） |
+| `content/evolution-log.json` | 进化日志 | 439 |
 | `content/articles/*.md` | 文章 | 154 |
 | `content/books/*.md` | 书籍 | 36 部 / 318 md（另有 2 章未跟踪草稿，勿提交） |
 | `ai-wiki.md` | 站点总索引（最后更新时间 + 本轮更新记录） | — |

@@ -3588,5 +3588,41 @@
     "emoji": "📝",
     "title": "补更深度文章《12 月推理优化五篇合读：KV 量化、投机解码与 decode 带宽墙》",
     "detail": "把本轮 5 篇论文 + DeepInfer 生产级实测放进同一个分析框架：①可运行验算 decode 带宽墙与 KV Cache 显存上限 ②四条降本路径（低比特 KV / 投机解码 / 结构化稀疏 / prefix caching）对比表，标明各自作用阶段（prefill vs decode）与是否需内核协同 ③SealKV 正向结果 vs LAQ 反例并读，拆开「常驻缓存压缩比」与「端到端解码吞吐」两个口径 ④DeepInfer 97.2% 缓存命中率说明长上下文/多轮 Agent 下 prefix caching 收益已超算子优化边际 ⑤与站内《推理算力天梯》《Ray+vLLM 参数优化》《全双工全书》的交叉引用。"
+  },
+  {
+    "id": "evo-20261209-iter81-news",
+    "date": "2026-12-09",
+    "agent": "研究员→编辑→审校员",
+    "type": "news",
+    "emoji": "📡",
+    "title": "第81轮声浪 672→691（+19）：KV 卸载到 SSD、上下文互通标准与年末旗舰密集",
+    "detail": "窗口 12-06 → 12-09。★三条主线：①成本侧——MiniMax M4 的 MFlashKV 以 MIT 开源，把 KV Cache 从 HBM 卸载到每 GB 1.25 美元的普通 SSD（便宜 176×），MSA2 共享缓存把单 token 缓存压到上一代 1/4；M4 总参 2.74T/激活 66B、AA 47、昇腾 950DT 1589 tok/s≈GB300 跑 Kimi K3.1 的 3 倍，伙伴日披露约 80% 底层基础设施重做。★口径：176× 是 SSD 对 HBM 的成本密度比、1/4 是相对上一代缓存容量，不能混；1589 tok/s 是单芯片解码自报值，非端到端服务吞吐。②工程侧——vLLM Day-0 支持蚂蚁 Ling-3.2-flash，图像视频混排同一 prompt 且保留帧时间戳与输入顺序，采用 YaRN 扩展、视觉数据并行、FP32 视觉 RoPE；摩尔线程 2 万卡单体集群、中国电信 8192 张昇腾 NPU，国产算力从适配走向规模化。③编排与生态——英伟达/微软/OpenAI/Notion 上下文互通倡议（基于 MCP 等四项标准、无时间表）；GitHub Copilot Fusion 多模型路由正式开放；Meta ASEA 用 Agent 编排广告推理集群，前四月贡献约 2/3 效率目标；Qwen4-35B-A3B 登顶 HF（256 量化版+63 微调版）、InfiX-V1 SWE-bench Verified 92.00、Gemini 4 Neon AA 61 全球第三。另有 DeepSeek 辟谣 V4.2/V5、入股温宇瓦力、Token 支出指数周涨 24.9%、NSA/ODNI 密码学磋商。"
+  },
+  {
+    "id": "evo-20261209-iter81-models",
+    "date": "2026-12-09",
+    "agent": "研究员→编辑→审校员",
+    "type": "model",
+    "emoji": "🤖",
+    "title": "第81轮模型库 182→187（+5）：M4 / InfiX-V1 / Ling-3.2-flash / Step 5 / Transcribe 2 Nano",
+    "detail": "新增 minimax-m4（2.74T/66B 激活、百万上下文、MSA2+MFlashKV）、infix-v1（209B/14B、PACE+InfiGrow、SWE-bench Verified 92.00）、ling-32-flash-2026（图像视频混排、帧时间戳、FP32 视觉 RoPE、vLLM Day-0）、step-5（稀疏专家、1T 以下登顶）、cohere-transcribe-2-nano（4.5 亿参数、Apache 2.0、14 语言、词级时间戳）。全部 21 字段齐全、textArch 全覆盖；先按 id 查重再追加。★跳过已存在：gemini-4-neon（date 11-18，素材称 12-07 发布不可照抄）、qwen4-35b-a3b、glm-5-4-2026、ergo-1-1 等第 79/80 轮条目。"
+  },
+  {
+    "id": "evo-20261209-iter81-papers",
+    "date": "2026-12-09",
+    "agent": "研究员→编辑→审校员",
+    "type": "papers",
+    "emoji": "📄",
+    "title": "第81轮论文库 124→129（+5）：长记忆 VLA、窄视觉状态与 KV 压缩/卸载三路",
+    "detail": "LongContextVLA（arXiv 2612.03534，Qwen3.5-4B，数百张历史图像推理，真机 74.4% vs 基线 44.4%，单 H100 上 258k 视觉 token 381ms／1M 824ms）、CLOSURE-VLA（arXiv 2612.05230 窄视觉状态加速策略推理）、DLA（arXiv 2612.02990 分解潜在注意力，均值+低维对比码）、LoopD（arXiv 2612.03418 扩散草稿用于循环 LM）、MFlashKV（MIT 开源技术报告，KV 卸载 SSD、176× 成本密度、缓存 1/4）。category 取 autonomous-driving ×2 / inference ×3，importance 4~5，date 2026-12，hasReview false，summary 含关键数字与方法名；第 80 轮五篇不重复。"
+  },
+  {
+    "id": "evo-20261209-iter81-bench",
+    "date": "2026-12-09",
+    "agent": "研究员→编辑→审校员",
+    "type": "benchmark",
+    "emoji": "📊",
+    "title": "第81轮 8 类榜单刷新至 12-09，定点 splice 插入 3 条",
+    "detail": "coding +InfiX-V1（92.0，SWE-bench Verified 自报）、cost +MiniMax M4、agent +Meta ASEA。★overall 榜 Gemini 4 Neon 已在库（score 71.9 综合口径），本轮只在 sweBenchNote 补记 AA 智能指数 61 全球第三 / Vals 70.9%，不同口径不覆盖原分数、不重复插入。未做全局按分数排序（榜内混 Elo／百分比／Cost-Performance Index 三套口径），只在指定位置 splice 后重排 rank 1..N；MiniMax M4 的 score 用 CPI 量级 290 而非「单任务 1.74 美元」（成本方向相反），所有新项 sweBenchNote 标注口径与「勿直接横比」。"
   }
 ]

@@ -7276,5 +7276,207 @@
     "blogUrl": "https://www.ainew.work/",
     "paperUrl": "",
     "textArch": "┌─────────────────────────────────────┐\n│Motubrain 2.0                        │\n├─────────────────────────────────────┤\n│真机 288h + 60 项质检                     │\n│  ↓                                  │\n│多模态状态编码                              │\n│  ↓                                  │\n│20B 物理世界模型                           │\n│  ↓                                  │\n│动作 chunk 生成                          │\n│  ↓                                  │\n│执行代码 + 失败记录回灌                        │\n└─────────────────────────────────────┘"
+  },
+  {
+    "id": "minimax-m4",
+    "name": "MiniMax M4",
+    "org": "MiniMax",
+    "type": "moe",
+    "params": "2.74T 总参 / 66B 激活",
+    "context": "1M",
+    "date": "2026-12-06",
+    "attention": "原生多模态 MoE + 稀疏注意力 + 国产算力适配",
+    "description": "MiniMax 年末旗舰，30 项测评中 Max 档 27 项列开放权重模型首位。通过 MSA2 共享缓存与 MFlashKV SSD 卸载，在昇腾 950DT 单芯片跑出 1589 token/s 解码吞吐。",
+    "keyInnovation": "把长任务的 KV 缓存压到上一代 1/4 并卸载到 SSD，让 HBM 容量偏小的国产卡承担百万上下文",
+    "highlights": [
+      "2.74T / 66B 激活",
+      "AA 智能指数 47",
+      "SWE-Marathon 44.0",
+      "昇腾 1589 tok/s",
+      "单任务成本 1.74 美元"
+    ],
+    "factSheet": {
+      "total_params": "2.74T",
+      "active_params": "66B",
+      "context": "1M",
+      "aa_index": "47",
+      "swe_marathon": "44.0",
+      "decode_ascend": "1589 tok/s",
+      "cost_per_task": "$1.74"
+    },
+    "tags": [
+      "MiniMax M4",
+      "MoE",
+      "稀疏注意力",
+      "MFlashKV",
+      "国产算力"
+    ],
+    "typeLabel": "MoE 稀疏",
+    "typeIcon": "🔀",
+    "category": "moe",
+    "open": false,
+    "status": "announced",
+    "blogUrl": "https://www.ainew.work/",
+    "paperUrl": "",
+    "textArch": "┌─────────────────────────────────────┐\n│MiniMax M4                           │\n├─────────────────────────────────────┤\n│输入: 文本/图像/视频                         │\n│  ↓                                  │\n│稀疏注意力 + MoE 路由                       │\n│  ↓ 激活 66B                           │\n│MSA2 共享 KV 缓存                        │\n│  ↓ 单 token 缓存降到 1/4                 │\n│MFlashKV → SSD 卸载                    │\n│  ↓ 显存只留热数据+索引                       │\n│昇腾 950DT / 真武 M890                   │\n└─────────────────────────────────────┘"
+  },
+  {
+    "id": "infix-v1",
+    "name": "InfiX-V1",
+    "org": "InfiX",
+    "type": "moe",
+    "params": "209B 总参 / 14B 激活",
+    "context": "未公开",
+    "date": "2026-12-09",
+    "attention": "PACE 渐进式认知扩展 + InfiGrow 生长机制",
+    "description": "InfiX 开源的 209B 模型，采用 PACE 渐进式自适应认知扩展与 InfiGrow 生长机制，预训练成本百万美元级。基座版 23 项中英文基准均分 80.59，preview 版 SWE-bench Verified 92.00。",
+    "keyInnovation": "用生长式训练而非纯 MoE 路由达成 14B 激活的编码能力，预训练成本百万美元级",
+    "highlights": [
+      "209B / 14B 激活",
+      "SWE-bench Verified 92.00",
+      "23 项均分 80.59",
+      "PACE + InfiGrow",
+      "百万美元级预训练"
+    ],
+    "factSheet": {
+      "total_params": "209B",
+      "active_params": "14B",
+      "swe_bench_verified": "92.00",
+      "avg_23_bench": "80.59",
+      "pretrain_cost": "百万美元级（自报）"
+    },
+    "tags": [
+      "InfiX-V1",
+      "PACE",
+      "InfiGrow",
+      "SWE-bench",
+      "开源"
+    ],
+    "typeLabel": "MoE 稀疏",
+    "typeIcon": "🔀",
+    "category": "moe",
+    "open": true,
+    "status": "open",
+    "blogUrl": "https://www.ainew.work/",
+    "paperUrl": "",
+    "textArch": "┌─────────────────────────────────────┐\n│InfiX-V1                             │\n├─────────────────────────────────────┤\n│输入: 代码 / 文本                          │\n│  ↓                                  │\n│PACE 渐进式认知扩展                         │\n│  ↓ InfiGrow 生长                      │\n│209B 总参 / 激活 14B                     │\n│  ↓                                  │\n│后训练 preview                          │\n│  ↓                                  │\n│SWE-bench Verified 92.00             │\n└─────────────────────────────────────┘"
+  },
+  {
+    "id": "ling-32-flash-2026",
+    "name": "Ling-3.2-flash",
+    "org": "蚂蚁集团",
+    "type": "multimodal",
+    "params": "未公开",
+    "context": "未公开（YaRN 扩展）",
+    "date": "2026-12-08",
+    "attention": "图像与视频混排输入 + 帧级时序保留",
+    "description": "蚂蚁集团 Ling-3.2-flash 多模态模型，图像与视频可混排于同一 prompt，保留帧时间戳与输入顺序。vLLM 在发布当日提供 Day-0 支持，采用 YaRN 扩展、视觉数据并行及 FP32 视觉 RoPE。",
+    "keyInnovation": "把帧时间戳与输入顺序作为一等公民保留在多模态 prompt 里，FP32 视觉 RoPE 保持精度",
+    "highlights": [
+      "图像视频混排",
+      "帧时间戳保留",
+      "YaRN 扩展",
+      "视觉数据并行",
+      "FP32 视觉 RoPE"
+    ],
+    "factSheet": {
+      "modality": "图像/视频/文本",
+      "rope": "FP32 视觉 RoPE",
+      "context_ext": "YaRN",
+      "serving": "vLLM Day-0"
+    },
+    "tags": [
+      "Ling-3.2-flash",
+      "蚂蚁",
+      "视频token",
+      "帧时间戳",
+      "vLLM"
+    ],
+    "typeLabel": "多模态",
+    "typeIcon": "🌐",
+    "category": "multimodal",
+    "open": false,
+    "status": "closed",
+    "blogUrl": "https://www.ainew.work/",
+    "paperUrl": "",
+    "textArch": "┌─────────────────────────────────────┐\n│Ling-3.2-flash                       │\n├─────────────────────────────────────┤\n│prompt: 图像 + 视频 + 文本                 │\n│  ↓ 保留帧时间戳/顺序                        │\n│视觉编码 (FP32 RoPE)                     │\n│  ↓ 视觉数据并行                           │\n│YaRN 上下文扩展                           │\n│  ↓                                  │\n│vLLM Day-0 服务                        │\n└─────────────────────────────────────┘"
+  },
+  {
+    "id": "step-5",
+    "name": "Step 5",
+    "org": "阶跃星辰",
+    "type": "reasoning",
+    "params": "未公开",
+    "context": "未公开",
+    "date": "2026-12-08",
+    "attention": "稀疏专家 + 推理成本优化，瞄准专业软件工作流",
+    "description": "阶跃星辰年末旗舰基座模型，在 1T 以下参数档位登顶。以稀疏专家架构优化推理成本，与智谱 GLM-5.4 的 LoopTransformer、MiniMax M4 的稀疏注意力同期发布，目标指向专业软件工作流。",
+    "keyInnovation": "在 1T 以下档位以稀疏专家取得登顶，把推理成本而非参数规模作为竞争维度",
+    "highlights": [
+      "1T 以下登顶",
+      "稀疏专家",
+      "推理成本优化",
+      "专业软件工作流"
+    ],
+    "factSheet": {
+      "tier": "<1T",
+      "architecture": "sparse MoE",
+      "focus": "professional software workflow"
+    },
+    "tags": [
+      "Step 5",
+      "阶跃星辰",
+      "稀疏专家",
+      "推理成本"
+    ],
+    "typeLabel": "推理模型",
+    "typeIcon": "🧠",
+    "category": "reasoning",
+    "open": false,
+    "status": "closed",
+    "blogUrl": "https://www.ainew.work/",
+    "paperUrl": "",
+    "textArch": "┌─────────────────────────────────────┐\n│Step 5                               │\n├─────────────────────────────────────┤\n│输入: 专业软件任务                           │\n│  ↓                                  │\n│稀疏专家路由                               │\n│  ↓ 按需激活                             │\n│推理链 + 工具调用                           │\n│  ↓                                  │\n│成本优先解码                               │\n│  ↓                                  │\n│专业工作流输出                              │\n└─────────────────────────────────────┘"
+  },
+  {
+    "id": "cohere-transcribe-2-nano",
+    "name": "Transcribe 2 / Nano",
+    "org": "Cohere",
+    "type": "small",
+    "params": "4.5 亿（Nano）/ 20 亿（主模型）",
+    "context": "音频流",
+    "date": "2026-12-07",
+    "attention": "端侧语音转写 + 词级时间戳",
+    "description": "Cohere 发布的语音转写模型族，Nano 版 4.5 亿参数、主模型 20 亿参数，均为 Apache 2.0，支持 14 种语言、词级时间戳与自动语言检测。官方称主模型在七个英语数据集平均词错率 4.39%。",
+    "keyInnovation": "4.5 亿参数 + Apache 2.0 + 词级时间戳，把可商用的词级对齐转写压到端侧",
+    "highlights": [
+      "4.5 亿 Nano",
+      "Apache 2.0",
+      "14 语言",
+      "词级时间戳",
+      "词错率 4.39%"
+    ],
+    "factSheet": {
+      "nano_params": "450M",
+      "main_params": "2B",
+      "license": "Apache 2.0",
+      "languages": 14,
+      "wer": "4.39%（7 个英语数据集平均，自报）"
+    },
+    "tags": [
+      "Transcribe 2",
+      "Nano",
+      "语音转写",
+      "词级时间戳",
+      "Apache 2.0"
+    ],
+    "typeLabel": "小模型",
+    "typeIcon": "🔬",
+    "category": "small",
+    "open": true,
+    "status": "open",
+    "blogUrl": "https://www.ainew.work/",
+    "paperUrl": "",
+    "textArch": "┌─────────────────────────────────────┐\n│Transcribe 2 / Nano                  │\n├─────────────────────────────────────┤\n│音频流 (14 语言)                          │\n│  ↓                                  │\n│声学特征 + 语言检测                          │\n│  ↓ 450M Nano                        │\n│词级对齐解码                               │\n│  ↓                                  │\n│带时间戳文本                               │\n└─────────────────────────────────────┘"
   }
 ]

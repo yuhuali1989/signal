@@ -1,6 +1,6 @@
 # Signal 数据 schema 与内容约定
 
-数据以 2026-12-05（第 80 轮）快照为准。所有路径相对仓库根 `E:/workbuddy/signal/signal`。各模块实时规模见 `SKILL.md` 的「关键数据文件」表（每轮更新）。
+数据以 2026-12-09（第 81 轮）快照为准。所有路径相对仓库根 `E:/workbuddy/signal/signal`。各模块实时规模见 `SKILL.md` 的「关键数据文件」表（每轮更新）。
 
 ## 一、JSON 数据文件
 
@@ -131,7 +131,7 @@ date / context / attention / factSheet / tags / keyInnovation / highlights / des
 | `vla-world-model-training-book` | VLA 世界模型训练 |
 
 ### 文章
-- `content/articles/*.md`（154 篇，第 80 轮）
+- `content/articles/*.md`（154 篇，第 81 轮）
 
 ### frontmatter 模板（书籍章节）
 

@@ -2119,5 +2119,100 @@
     ],
     "summary": "一篇数值误差诊断：同一通道的 key 在各位置一起平移本可在 softmax 中抵消，问题出在共享量化范围——固定偏移撑大刻度，舍入后各位置留下不同误差，注意力相对顺序随之改变。作者分开量化 key 与 value，并通过减去、恢复旋转后的 key 投影偏置检验该解释。打包参考实现在所测 2304 个预测 logit 上与未打包实现逐位一致，可减少约 64~65% 常驻缓存，但常规注意力前需要还原张量，解码耗时是 FP16 的 2.70~9.21 倍。结论：低比特 KV 本身不保证更快的服务，省显存与端到端吞吐必须分开报告。",
     "arxivUrl": ""
+  },
+  {
+    "id": "longcontext-vla-2026",
+    "title": "LongContextVLA: Scaling Robot Memory to Hundreds of Images via Reasoning",
+    "authors": "Ji Woong Kim, et al.",
+    "venue": "arXiv 2612.03534",
+    "category": "autonomous-driving",
+    "importance": 5,
+    "hasReview": false,
+    "date": "2026-12",
+    "tags": [
+      "LongContextVLA",
+      "机器人长记忆",
+      "VLA",
+      "视觉历史",
+      "并行解码"
+    ],
+    "summary": "基于 Qwen3.5-4B 的 VLA，能对数百张历史图像推理并保持实时推理速度：密集视觉历史 + 推理监督显式教策略先解释过去事件再生成动作；为降延迟复用缓存视觉特征与模型状态、并行解码推理、分组预测动作 token。真机 shell-game 与抽屉收纳任务平均成功率 74.4%，最强基线 44.4%；相对仅用子任务监督训练提升 23.3 个百分点。单张 H100 上 258k 视觉 token（3.6k 图像）推理 381 ms，1M token（13.9k 图像）824 ms。记忆上下文还支持视觉提示，可直接从人类示范视频推断分拣规则。",
+    "arxivUrl": "https://arxiv.org/abs/2612.03534"
+  },
+  {
+    "id": "closure-vla-2026",
+    "title": "CLOSURE-VLA: Narrow Visual States for Efficient Robot Policies",
+    "authors": "Anonymous et al.",
+    "venue": "arXiv 2612.05230",
+    "category": "autonomous-driving",
+    "importance": 4,
+    "hasReview": false,
+    "date": "2026-12",
+    "tags": [
+      "CLOSURE-VLA",
+      "窄视觉状态",
+      "VLA",
+      "机器人策略",
+      "推理加速"
+    ],
+    "summary": "提出把「全宽度计算」与「注意力可访问的视觉状态」解耦的架构：对大多数 token 使用窄视觉状态，在保持性能的同时显著加速机器人策略推理。与 LongContextVLA 的「扩上下文」相反，这条路线选择「压状态宽度」，两者在 decode 带宽墙上给出互补解法。",
+    "arxivUrl": "https://arxiv.org/abs/2612.05230"
+  },
+  {
+    "id": "dla-decomposed-latent-attn-2026",
+    "title": "DLA: Decomposed Latent Attention for Looped Language Models",
+    "authors": "Anonymous et al.",
+    "venue": "arXiv 2612.02990",
+    "category": "inference",
+    "importance": 4,
+    "hasReview": false,
+    "date": "2026-12",
+    "tags": [
+      "DLA",
+      "循环语言模型",
+      "KV压缩",
+      "分解潜在注意力",
+      "DLA-SW"
+    ],
+    "summary": "把 KV 状态分解为均值表示与低维对比码，为循环语言模型引入内存高效的压缩技术；另给出滑动窗口变体 DLA-SW。无需额外重建监督即可显著降低循环 LM 的 KV 缓存内存开销。与 SealKV 的位数压缩、MFlashKV 的介质卸载构成 KV 三条降本路径中的「状态分解」一支。",
+    "arxivUrl": "https://arxiv.org/abs/2612.02990"
+  },
+  {
+    "id": "loopd-specdecode-2026",
+    "title": "LoopD: Diffusion Drafting for Looped Language Models",
+    "authors": "Anonymous et al.",
+    "venue": "arXiv 2612.03418",
+    "category": "inference",
+    "importance": 4,
+    "hasReview": false,
+    "date": "2026-12",
+    "tags": [
+      "LoopD",
+      "投机解码",
+      "扩散草稿",
+      "循环语言模型",
+      "低秩适配"
+    ],
+    "summary": "自投机解码框架：用带低秩适配的浅层循环作为扩散草稿生成器，并把扩散草稿集成进循环 Transformer 的 token 树调度器，通过草拟与验证重叠、消除顺序开销来加速推理，且不增加顺序步骤。与 LinearSpec 的「复用目标记忆」不同，这条路线把「扩散生成」用作 drafter。",
+    "arxivUrl": "https://arxiv.org/abs/2612.03418"
+  },
+  {
+    "id": "mflashkv-ssd-kv-2026",
+    "title": "MFlashKV: Cost-Efficient KV Cache Offloading to Commodity SSD",
+    "authors": "MiniMax Team",
+    "venue": "开源技术报告 2026",
+    "category": "inference",
+    "importance": 4,
+    "hasReview": false,
+    "date": "2026-12",
+    "tags": [
+      "MFlashKV",
+      "KV卸载",
+      "SSD",
+      "MSA2",
+      "长上下文"
+    ],
+    "summary": "MiniMax 12 月 7 日以 MIT 许可开源 MFlashKV 并公开技术论文：把 KV Cache 从 HBM 卸载到每 GB 1.25 美元的普通 SSD，单 GB 成本比 HBM 便宜 176 倍；显存只保留常用数据与索引。配套 MSA2 让不同层注意力共享缓存、生成时只读取最相关块，把单 token 缓存容量压到上一代 1/4。与 M4 配合后，昇腾 950DT 单芯片解码吞吐 1589 token/s，约为 GB300 部署 Kimi K3.1 的 3 倍（厂商自报，未经独立验证）。",
+    "arxivUrl": ""
   }
 ]

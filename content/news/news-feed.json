@@ -1,5 +1,398 @@
 [
   {
+    "date": "2026-12-09",
+    "importance": 5,
+    "category": "模型发布",
+    "categoryName": "模型发布",
+    "categoryIcon": "🚀",
+    "categoryColor": "purple",
+    "title": "InfiX 开源 209B 模型 InfiX-V1：PACE 渐进式认知扩展 + InfiGrow，SWE-bench Verified 92.00",
+    "summary": "InfiX 开源 InfiX-V1：总参数 209B、单 token 激活 14B，采用 PACE 渐进式自适应认知扩展训练范式与 InfiGrow 生长机制，预训练成本百万美元级。基座版在 23 项中英文基准平均分 80.59，后训练版 InfiX-V1-preview 的 SWE-bench Verified 达 92.00。",
+    "whyMatters": "★又一条「低成本 + 高激活效率」的证据：14B 激活打进 92 分的 SWE-bench Verified，与第 80 轮 Qwen4-35B-A3B 的 3B 激活同向，但走的是生长式训练而非纯 MoE 路由。预训练成本口径为厂商自报，需盯第三方复测。",
+    "source": "AI 一日热点 / 稀土掘金",
+    "url": "https://www.ainew.work/",
+    "tags": [
+      "InfiX-V1",
+      "PACE",
+      "InfiGrow",
+      "SWE-bench Verified",
+      "209B"
+    ],
+    "id": "news-2026-12-09-1"
+  },
+  {
+    "date": "2026-12-09",
+    "importance": 4,
+    "category": "智能体",
+    "categoryName": "智能体",
+    "categoryIcon": "🤖",
+    "categoryColor": "green",
+    "title": "Meta 推出 ASEA 广告推理集群编排智能体：上线前四月贡献约三分之二容量效率目标",
+    "summary": "Meta 推出 Ads Serving Efficiency Agent（ASEA），作为顶层编排智能体协调多个子智能体完成广告推理集群容量优化。官方称上线前四个月贡献了广告推理服务容量效率目标约三分之二，并帮助一个团队以约两倍单请求算力、接近前代的部署规模上线新模型。",
+    "whyMatters": "★「用 Agent 管推理集群」从概念走向生产指标：优化对象不是单次 kernel，而是容量效率与单位请求算力预算。与本周 Ray Serve / K8s 部署讨论呼应——编排层的收益开始比引擎层更显眼。",
+    "source": "AI 一日热点 / Meta",
+    "url": "https://www.ainew.work/",
+    "tags": [
+      "ASEA",
+      "集群编排",
+      "推理容量",
+      "Meta",
+      "Agent"
+    ],
+    "id": "news-2026-12-09-2"
+  },
+  {
+    "date": "2026-12-08",
+    "importance": 5,
+    "category": "芯片与算力",
+    "categoryName": "芯片与算力",
+    "categoryIcon": "🔧",
+    "categoryColor": "yellow",
+    "title": "国产算力规模化落地：摩尔线程首次交付 2 万卡单体智算集群，中国电信 8192 张昇腾 NPU 训练大模型",
+    "summary": "12 月 8 日披露：摩尔线程首次交付 2 万卡单体智算集群；中国电信发布基于 8192 张昇腾 NPU 训练的大模型；DeepSeek 开源昇腾平台生产级推理代码、MiniMax 公布 M4 在昇腾 950DT 与真武 M890 上的推理表现。",
+    "whyMatters": "★训练侧「国芯配国模」从单点适配走向规模化：2 万卡单体集群与 8192 卡训练都是真金白银的部署，不再只是 Demo。与第 80 轮 DeepInfer 97.2% 缓存命中率连读，国产算力的瓶颈正从「能不能跑」转向「推理服务能否连续高可用」。",
+    "source": "AIBase 快讯 / 行业媒体",
+    "url": "https://www.ainew.work/",
+    "tags": [
+      "摩尔线程",
+      "昇腾",
+      "智算集群",
+      "国产算力",
+      "2 万卡"
+    ],
+    "id": "news-2026-12-08-1"
+  },
+  {
+    "date": "2026-12-08",
+    "importance": 5,
+    "category": "基础设施",
+    "categoryName": "基础设施",
+    "categoryIcon": "🔧",
+    "categoryColor": "yellow",
+    "title": "vLLM 当日适配蚂蚁 Ling-3.2-flash：图像与视频可混排同一 prompt，保留帧时间戳与输入顺序",
+    "summary": "vLLM 在蚂蚁集团 Ling-3.2-flash 发布当日提供 Day-0 支持，开发者可自行部署。集成支持图像与视频混排于同一 prompt，保留帧时间戳与输入顺序，并采用 YaRN 扩展、视觉数据并行及 FP32 视觉 RoPE。",
+    "whyMatters": "★视频 token 的工程细节终于落到推理框架里：「保留帧时间戳与输入顺序」正是第 80 轮全模态全书里反复强调的时序信息不能丢；FP32 视觉 RoPE 则呼应 LLaVA 一类 ViT 输出用 float32 的精度口径。Day-0 适配也说明 vLLM 已成新模型上线的事实标准入口。",
+    "source": "AIBase 快讯 / vLLM",
+    "url": "https://www.ainew.work/",
+    "tags": [
+      "vLLM",
+      "Ling-3.2-flash",
+      "视频token",
+      "YaRN",
+      "Day-0"
+    ],
+    "id": "news-2026-12-08-2"
+  },
+  {
+    "date": "2026-12-08",
+    "importance": 4,
+    "category": "安全与治理",
+    "categoryName": "安全与治理",
+    "categoryIcon": "🛡️",
+    "categoryColor": "red",
+    "title": "NSA 与 ODNI 就 AI 密码学风险与 OpenAI、Anthropic 磋商，企业收紧数学研究披露",
+    "summary": "据 12 月 8 日报道，出于对两三代后 AI 模型可能攻破密码学的担忧，美国国家安全局与国家情报总监办公室近几周与 OpenAI、Anthropic 会谈，要求企业及时上报可能影响密码学安全的数学研究发现。两家公司收紧相关研究公开范围，在透明度与安全风险之间取舍；八家企业同期呼吁加快向抗量子加密标准迁移。",
+    "whyMatters": "★与第 80 轮「安全从模型评测走向工具链约束」并列：这次约束的是研究披露本身。工程含义是密码迁移与密钥轮换要提前规划，而不是等模型能力兑现再补。",
+    "source": "AIBase 快讯 / 行业媒体",
+    "url": "https://www.ainew.work/",
+    "tags": [
+      "密码学",
+      "NSA",
+      "后量子",
+      "研究披露",
+      "治理"
+    ],
+    "id": "news-2026-12-08-3"
+  },
+  {
+    "date": "2026-12-08",
+    "importance": 4,
+    "category": "研究",
+    "categoryName": "研究",
+    "categoryIcon": "🔬",
+    "categoryColor": "purple",
+    "title": "DeepSeek 官方否认 V4.2 与 V5 发布传闻：当前可用版本仍为 V4.1 Pro 与 Flash-1017",
+    "summary": "12 月 8 日，DeepSeek 合作伙伴 CommandCode 发布含「V5 or V4.2」的推文引发新模型发布猜测；DSH 负责人在群内否认称系假新闻。V5 仅以占位符出现在官方文档，V4.2 与 Flash-12XX 等均属媒体推断，当前实际可用版本为 V4.1 Pro 与 Flash-1017。",
+    "whyMatters": "★信息 hygiene 的一条：模型版本号推断不等于发布事实。站内模型库已有 deepseek-v42-2026 条目（11-03），本轮按辟谣口径记新闻，不改动该条目，避免把传闻写进事实库。",
+    "source": "AIBase 快讯",
+    "url": "https://www.ainew.work/",
+    "tags": [
+      "DeepSeek",
+      "辟谣",
+      "V4.2",
+      "V5",
+      "版本口径"
+    ],
+    "id": "news-2026-12-08-4"
+  },
+  {
+    "date": "2026-12-08",
+    "importance": 4,
+    "category": "商业",
+    "categoryName": "商业",
+    "categoryIcon": "💰",
+    "categoryColor": "green",
+    "title": "DeepSeek 入股温宇瓦力加码具身智能：持股 1.25%，年内已入股宇树、拟领投 Winverse AI",
+    "summary": "企查查信息显示，DeepSeek 运营主体杭州深度求索入股上海温宇瓦力，认缴 1.3789 万元、持股 1.2512%，后者注册资本增至 110.20 万元。这是 DeepSeek 今年在具身智能领域的又一步：此前已入股宇树科技、计划领投 Winverse AI，并放出多个具身岗位。",
+    "whyMatters": "★与第 80 轮具身智能「场景资本以股东加客户双重身份入局」同构：模型公司用小额财务投资换数据与场景入口。金额很小，信号价值大于财务价值。",
+    "source": "AIBase 快讯 / 企查查",
+    "url": "https://www.ainew.work/",
+    "tags": [
+      "DeepSeek",
+      "具身智能",
+      "股权投资",
+      "场景数据"
+    ],
+    "id": "news-2026-12-08-5"
+  },
+  {
+    "date": "2026-12-08",
+    "importance": 4,
+    "category": "行业动态",
+    "categoryName": "行业动态",
+    "categoryIcon": "🏢",
+    "categoryColor": "blue",
+    "title": "LLM Token 支出指数单周涨 24.9%，OpenRouter 周调用 234.7T 环比降 6.9%、DeepSeek 份额 30.6%",
+    "summary": "行业周报显示，LLM Token 支出指数升至 0.73 美元/百万 Token，周环比上涨 24.9%；OpenRouter 单周调用量 234.7T、环比下降 6.9%，DeepSeek 以 30.6% 份额领先；MiniMax-M4 进入能力—速度帕累托最优名单，全球已投运 AI 数据中心 101 座。",
+    "whyMatters": "★与第 79 轮「token 价格降 83% 但厂商直降贡献不到 1%」连读：单价在降、总支出指数却在涨，说明用量增长与结构变化（更贵的推理档位、更长上下文）同时发生。看成本不能只看单价。",
+    "source": "AIBase 快讯 / 行业周报",
+    "url": "https://www.ainew.work/",
+    "tags": [
+      "Token支出",
+      "OpenRouter",
+      "调用量",
+      "DeepSeek份额",
+      "单位经济"
+    ],
+    "id": "news-2026-12-08-6"
+  },
+  {
+    "date": "2026-12-08",
+    "importance": 4,
+    "category": "工具",
+    "categoryName": "工具",
+    "categoryIcon": "⚙️",
+    "categoryColor": "red",
+    "title": "GitHub Copilot Fusion 正式开放：多模型路由按轮次选模型与推理强度，Max 档成本约对比方案三分之一",
+    "summary": "GitHub 宣布 Copilot Fusion 从研究预览转为在所有 Copilot 套餐中正式可用，用户可选 Standard、High、Max 三档投入级别，由系统逐轮决定使用哪些模型、如何协作以及各自推理强度，支持单模型、级联或评审工作流。官方援引独立编程智能体榜称 Max 档成本约为一项对比方案的三分之一。",
+    "whyMatters": "★「多模型路由」进入主流 IDE：逐轮决定模型与推理强度，本质是第 80 轮 Nemotron 3.5 Decision 那个「决策层」的产品化。成本对比为厂商口径，实际费用随任务与档位变化。",
+    "source": "AIBase 快讯 / GitHub",
+    "url": "https://www.ainew.work/",
+    "tags": [
+      "Copilot Fusion",
+      "多模型路由",
+      "编码Agent",
+      "GitHub"
+    ],
+    "id": "news-2026-12-08-7"
+  },
+  {
+    "date": "2026-12-08",
+    "importance": 4,
+    "category": "模型发布",
+    "categoryName": "模型发布",
+    "categoryIcon": "🚀",
+    "categoryColor": "purple",
+    "title": "智谱 GLM-5.4、阶跃 Step 5、MiniMax M4 年末齐发旗舰，分别以 LoopTransformer、稀疏专家与稀疏注意力切入专业软件工作流",
+    "summary": "12 月末三家国产厂商密集发布旗舰：智谱 GLM-5.4 主打 LoopTransformer 架构，阶跃 Step 5 以稀疏专家优化推理成本，MiniMax M4 采用原生多模态与稀疏注意力；目标均指向编程之外的专业软件工作流。三家同期披露开放平台与 API 业务收入快速放量。",
+    "whyMatters": "★同一周三条不同的架构路线（循环 / 稀疏专家 / 稀疏注意力）说明「后训练 + 架构效率」已成主战场，而非继续堆预训练规模。注意 GLM-5.4 与 Step 5 在模型库已存在，本条只记行业进展。",
+    "source": "AIBase 快讯 / 行业媒体",
+    "url": "https://www.ainew.work/",
+    "tags": [
+      "GLM-5.4",
+      "Step 5",
+      "M4",
+      "LoopTransformer",
+      "专业工作流"
+    ],
+    "id": "news-2026-12-08-8"
+  },
+  {
+    "date": "2026-12-08",
+    "importance": 3,
+    "category": "行业动态",
+    "categoryName": "行业动态",
+    "categoryIcon": "🏢",
+    "categoryColor": "blue",
+    "title": "张亚勤：大模型正成为 AI 时代的操作系统，智能体将接管服务入口",
+    "summary": "清华大学智能产业研究院创始院长张亚勤在公开分享中提出，基础大模型正成为 AI 时代的操作系统，智能体将取代现有软件服务的主要交互方式；并预计自动驾驶 2030 年约一成新车具备 L4 能力。",
+    "whyMatters": "★作为观点条目收录：「大模型即操作系统」把模型层与入口层的关系说清楚，与本周上下文互通倡议、多模型路由是同一叙事的不同表述。预测性表述仅作参考。",
+    "source": "AIBase 快讯",
+    "url": "https://www.ainew.work/",
+    "tags": [
+      "张亚勤",
+      "大模型操作系统",
+      "智能体入口",
+      "观点"
+    ],
+    "id": "news-2026-12-08-9"
+  },
+  {
+    "date": "2026-12-07",
+    "importance": 5,
+    "category": "开源生态",
+    "categoryName": "开源生态",
+    "categoryIcon": "📦",
+    "categoryColor": "orange",
+    "title": "Qwen4-35B-A3B 登顶 Hugging Face：发布一天社区产出 256 个量化版与 63 个微调版",
+    "summary": "12 月 7 日，阿里 Qwen4-35B-A3B 上线不到一天来到 Hugging Face 榜首。架构把线性注意力与稀疏注意力结合，约 350 亿参数、单 token 激活约 38 亿；若计入逐层 n-gram 嵌入，参数总量约 560 亿。原生支持 100 万 token 上下文，Apache-2.0 协议，并加入多 token 预测模块。社区一天内产出 256 个量化版本与 63 个微调版本。",
+    "whyMatters": "★模型库第 80 轮已收录该模型，本条只记「登顶 HF + 社区衍生速度」这一新进展。一天 319 个衍生版本说明小激活模型的微调成本已低到社区可批量 experimentation 的程度。",
+    "source": "AI 日报 / AIBase",
+    "url": "https://www.ainew.work/",
+    "tags": [
+      "Qwen4-35B-A3B",
+      "HuggingFace",
+      "量化版",
+      "微调",
+      "多token预测"
+    ],
+    "id": "news-2026-12-07-1"
+  },
+  {
+    "date": "2026-12-07",
+    "importance": 4,
+    "category": "模型发布",
+    "categoryName": "模型发布",
+    "categoryIcon": "🚀",
+    "categoryColor": "purple",
+    "title": "Gemini 4 Neon 智能指数 61 列全球第三、Vals 指数 70.9% 第二，法律与税务智能体基准第一",
+    "summary": "12 月 7 日披露的评测显示，Gemini 4 Neon（百万 token 上下文）在 xhigh 推理档位下 Artificial Analysis 智能指数 61、排全球第三；Vals 指数以 70.9% 位居第二，并在法律研究基准与税务智能体基准上拿到第一。定价每百万 token 输入 3 美元（缓存输入 0.15 美元）、输出 15 美元。",
+    "whyMatters": "★口径提醒：模型库中 gemini-4-neon 的 date 为 11-18，本条记新评测成绩而非「发布」；AA 智能指数与 Vals 都是第三方综合分，与 SWE-bench Verified 不可横比。缓存输入 0.15 美元相对输入 3 美元便宜 95%，是长上下文 Agent 的成本关键。",
+    "source": "AI 日报 / Artificial Analysis",
+    "url": "https://www.ainew.work/",
+    "tags": [
+      "Gemini 4 Neon",
+      "AA智能指数",
+      "Vals",
+      "缓存定价"
+    ],
+    "id": "news-2026-12-07-2"
+  },
+  {
+    "date": "2026-12-07",
+    "importance": 4,
+    "category": "开源生态",
+    "categoryName": "开源生态",
+    "categoryIcon": "📦",
+    "categoryColor": "orange",
+    "title": "Cohere 发布 Transcribe 2 与 4.5 亿参数 Nano 语音模型：Apache 2.0、14 语言、词级时间戳",
+    "summary": "Cohere 发布 Transcribe 2 及 4.5 亿参数 Nano 版本，均采用 Apache 2.0 许可，支持 14 种语言、词级时间戳与自动语言检测。官方报告称 20 亿参数主模型在七个英语数据集上平均词错率 4.39%。同期 ElevenLabs 推出 Audio Effects，把电话滤波、环境噪声、空间混响与距离控制纳入语音生成。",
+    "whyMatters": "★词级时间戳 + 小参数 + 宽松许可，让语音转写在端侧与流水线里更可用；4.39% 是特定评测结果，不代表所有录音条件。语音生成侧的可控性（滤波、混响、距离）也在补齐。",
+    "source": "AI 早报 / Cohere",
+    "url": "https://www.ainew.work/",
+    "tags": [
+      "Transcribe 2",
+      "Nano",
+      "词级时间戳",
+      "Apache 2.0",
+      "语音"
+    ],
+    "id": "news-2026-12-07-3"
+  },
+  {
+    "date": "2026-12-07",
+    "importance": 5,
+    "category": "研究",
+    "categoryName": "研究",
+    "categoryIcon": "🔬",
+    "categoryColor": "purple",
+    "title": "MiniMax 以 MIT 许可开源 MFlashKV：把 KV Cache 放到普通 SSD，每 GB 1.25 美元比 HBM 便宜 176 倍",
+    "summary": "MiniMax 团队 12 月 7 日以 MIT 许可开源 MFlashKV 并公开技术论文：把原本占 HBM 的 KV Cache 放到每 GB 1.25 美元的普通固态硬盘，单 GB 成本比 HBM 便宜 176 倍。配套 MSA2 让不同层注意力共享缓存、生成时只读取最相关数据块，把单 token 缓存容量压到上一代 1/4；显存只保留常用数据与索引。",
+    "whyMatters": "★本轮最硬的成本信号：KV Cache 从「显存容量问题」变成「分层存储问题」。176× 是 SSD 对 HBM 的成本密度比、1/4 是相对上一代缓存容量，两个口径不能混。与第 80 轮 SealKV（2bit 压缩 6.6×）是同一问题的两条路：一条压位数、一条换介质。",
+    "source": "国盛证券研报 / MiniMax",
+    "url": "https://www.ainew.work/",
+    "tags": [
+      "MFlashKV",
+      "KV卸载",
+      "SSD",
+      "MSA2",
+      "176倍"
+    ],
+    "id": "news-2026-12-07-4"
+  },
+  {
+    "date": "2026-12-07",
+    "importance": 3,
+    "category": "工具",
+    "categoryName": "工具",
+    "categoryIcon": "⚙️",
+    "categoryColor": "red",
+    "title": "工具周报：ElevenLabs Flows 嵌入多轨视频时间线，Magnitude 开源跨显存/内存/SSD 的本地推理引擎",
+    "summary": "ElevenLabs 更新 Flows，把 Studio 多轨视频编辑器嵌入画布，智能体可按描述编排时间线，新增声音设计节点与团队共享默认配置。开源本地推理引擎 Magnitude 把模型分布到 GPU 显存、系统内存与 SSD，支持多种 GPU 与 CPU，并提供兼容接口连接编程智能体。",
+    "whyMatters": "★Magnitude 与 MFlashKV 同向：都在把「显存放不下」改成「分层放得下」。视频时间线进 Agent 工具链，说明多模态生成正从单条调用走向可编排工作流。",
+    "source": "AI 早报 / GitHub Trending",
+    "url": "https://www.ainew.work/",
+    "tags": [
+      "ElevenLabs",
+      "Magnitude",
+      "本地推理",
+      "视频时间线"
+    ],
+    "id": "news-2026-12-07-5"
+  },
+  {
+    "date": "2026-12-07",
+    "importance": 3,
+    "category": "研究",
+    "categoryName": "研究",
+    "categoryIcon": "🔬",
+    "categoryColor": "purple",
+    "title": "DeepMind 升级 Gemini Robotics 2.5，百度发布 HappyWan 视频生成模型",
+    "summary": "12 月 7 日消息，Google DeepMind 升级 Gemini Robotics 2.5；百度发布 HappyWan 视频生成模型。同期 AI 形式化数学证明引发学界讨论。",
+    "whyMatters": "★多条轻量进展合记录：机器人基座模型迭代与国产视频生成同步推进。形式化数学讨论与第 80 轮「科研模型可验证」主线呼应。",
+    "source": "AI 日报 / AIBase",
+    "url": "https://www.ainew.work/",
+    "tags": [
+      "Gemini Robotics 2.5",
+      "HappyWan",
+      "视频生成",
+      "形式化数学"
+    ],
+    "id": "news-2026-12-07-6"
+  },
+  {
+    "date": "2026-12-06",
+    "importance": 5,
+    "category": "模型发布",
+    "categoryName": "模型发布",
+    "categoryIcon": "🚀",
+    "categoryColor": "purple",
+    "title": "MiniMax 举办伙伴日复盘 M3 受挫：旗舰 M4 总参 2.74 万亿、单 token 激活 660 亿，国产卡跑出 GB300 级吞吐",
+    "summary": "12 月 6 日 MiniMax 在上海举办伙伴日，CEO 闫俊杰复盘 M3 发布后的研发调整，披露过去一年约 80% 底层基础设施被重做，后续开放将覆盖模型权重与配套工具。旗舰 M4 总参数 2.74 万亿、单 token 激活 660 亿、支持百万 token 上下文，30 项测评中 Max 档 27 项列开放权重模型首位，AA 智能指数 47 与 Kimi K3.1 Pro 持平，SWE-Marathon v1.2 得 44.0 分。昇腾 950DT 单芯片解码吞吐 1589 token/s，约为 GB300 部署 Kimi K3.1 的 3 倍；单任务成本 1.74 美元 vs Kimi K3.1 Pro 3.68 美元。",
+    "whyMatters": "★「80% 基础设施重做」是比模型分数更有价值的信息：能力跃迁 often 来自底层重构。注意口径：AA 47、SWE-Marathon 44.0 与 SWE-bench Verified 三套分不可横比；1589 tok/s 为厂商自报单芯片解码，非端到端服务吞吐。",
+    "source": "国盛证券研报 / MiniMax 伙伴日",
+    "url": "https://www.ainew.work/",
+    "tags": [
+      "MiniMax M4",
+      "伙伴日",
+      "昇腾950DT",
+      "AA指数",
+      "基础设施重做"
+    ],
+    "id": "news-2026-12-06-1"
+  },
+  {
+    "date": "2026-12-06",
+    "importance": 3,
+    "category": "行业动态",
+    "categoryName": "行业动态",
+    "categoryIcon": "🏢",
+    "categoryColor": "blue",
+    "title": "供应链侧信号：台积电 2 纳米产能吃紧，亚马逊与谷歌洽三星 2 纳米，美光 NAND 产能转向数据中心 SSD",
+    "summary": "12 月 6—8 日产业链消息：台积电 2 纳米产能吃紧，亚马逊与谷歌洽三星 2 纳米代工；美光 NAND 产能转向数据中心 SSD。伯恩斯坦看好中国 AI 资本支出 2030 年增至 5470 亿美元。",
+    "whyMatters": "★NAND 转向数据中心 SSD 与 MFlashKV 的「KV 卸载到 SSD」正好对上：存储层正在为推理状态分层做准备。产能与代工消息属产业链口径，仅作量级参考。",
+    "source": "AI 日报 / 行业媒体",
+    "url": "https://www.ainew.work/",
+    "tags": [
+      "台积电",
+      "2纳米",
+      "美光",
+      "NAND",
+      "供应链"
+    ],
+    "id": "news-2026-12-06-2"
+  },
+  {
     "date": "2026-12-05",
     "importance": 5,
     "category": "基础设施",
